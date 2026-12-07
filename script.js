@@ -351,6 +351,7 @@
   const xray = doc.querySelector('#xray');
   if (xray) {
     const stage = doc.querySelector('#xray-stage');
+    const frame = doc.querySelector('.xray__frame');
     const handle = doc.querySelector('#xray-handle');
     const diag = doc.querySelector('#xray-diag');
     const diagNum = doc.querySelector('.xray-diag__num');
@@ -378,6 +379,24 @@
         text: 'Старый прайс и нерабочий WhatsApp подрывают доверие: клиент сомневается в бизнесе ещё до первого разговора.'
       }
     ];
+
+    const CANVAS = { w: 960, h: 640, mobile: { w: 640, h: 672 } };
+
+    const fitStage = () => {
+      if (!stage || !frame) return;
+      const box = frame.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const mobile = isMobile();
+      const w = mobile ? CANVAS.mobile.w : CANVAS.w;
+      const h = mobile ? CANVAS.mobile.h : CANVAS.h;
+      const scale = Math.min(box.width / w, box.height / h);
+      frame.parentElement.style.setProperty('--frame-ratio', `${w} / ${h}`);
+      stage.style.setProperty('--w', `${w}px`);
+      stage.style.setProperty('--h', `${h}px`);
+      stage.style.setProperty('--scale', String(scale));
+      stage.style.left = `${(box.width - w * scale) / 2}px`;
+      stage.style.top = `${(box.height - h * scale) / 2}px`;
+    };
 
     let split = Number(xray.dataset.split) || 56;
     let mode = 'xray';
@@ -430,7 +449,7 @@
     let moved = false;
 
     const splitFromEvent = (clientX) => {
-      const rect = stage.getBoundingClientRect();
+      const rect = frame.getBoundingClientRect();
       return clamp(((clientX - rect.left) / rect.width) * 100, 0, 100);
     };
 
@@ -454,23 +473,23 @@
         split = split > 78 ? 100 : split < 22 ? 0 : split;
         render();
       }
-      stage.classList.remove('is-dragging');
+      frame.classList.remove('is-dragging');
     };
 
-    if (stage) {
-      stage.addEventListener('pointerdown', (event) => {
+    if (frame) {
+      frame.addEventListener('pointerdown', (event) => {
         if (event.target.closest('.hotspot')) return;
         dragging = true;
         moved = false;
         window.cancelAnimationFrame(tween);
         pointerStartX = event.clientX;
-        stage.classList.add('is-dragging');
+        frame.classList.add('is-dragging');
         window.addEventListener('pointermove', onMove, { passive: true });
         window.addEventListener('pointerup', onUp);
         window.addEventListener('pointercancel', onUp);
       });
 
-      stage.addEventListener('pointerdown', (event) => {
+      frame.addEventListener('pointerdown', (event) => {
         if (event.target.closest('.xray__handle')) {
           event.preventDefault();
           handle?.focus({ preventScroll: true });
@@ -538,8 +557,17 @@
       });
     }
 
+    fitStage();
     render();
     setMode('xray', { animate: false });
+
+    if ('ResizeObserver' in window && frame) {
+      new ResizeObserver(fitStage).observe(frame);
+    } else {
+      window.addEventListener('resize', fitStage, { passive: true });
+    }
+    window.addEventListener('resize', fitStage, { passive: true });
+    window.addEventListener('load', fitStage, { once: true });
   }
 
   /* =========================================================
@@ -1365,6 +1393,11 @@
       event.preventDefault();
       target.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', id);
+      if (menuToggle?.getAttribute('aria-expanded') === 'true') {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Открыть навигацию');
+        nav?.classList.remove('is-open');
+      }
     });
   });
 
