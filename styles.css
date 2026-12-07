@@ -737,33 +737,6 @@ i, em { font-style: normal; }
   letter-spacing: -.04em;
 }
 
-.seg {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(0, 0, 0, .28);
-}
-.seg__btn {
-  padding: 7px 11px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted-2);
-  font-size: 11.5px;
-  font-weight: 550;
-  white-space: nowrap;
-  transition: background .2s ease, color .2s ease;
-}
-.seg__btn:hover { color: var(--text); }
-.seg__btn.is-active {
-  background: var(--lime);
-  color: var(--ink);
-  font-weight: 650;
-  box-shadow: 0 2px 10px rgba(197, 248, 68, .25);
-}
-
 .xray { position: relative; }
 
 .xray__frame {
@@ -1260,6 +1233,8 @@ i, em { font-style: normal; }
   background: rgba(239, 138, 96, .12);
   color: #ffcdb4;
 }
+
+.xray-mobile { display: none; }
 
 .xray__switch {
   display: inline-flex;
@@ -2992,14 +2967,122 @@ i, em { font-style: normal; }
   .hero__bottom-rule { display: none; }
 
   /* xray mobile */
-  .xray-card { padding: 11px; border-radius: 14px; }
-  .xray-card__bar { align-items: flex-start; flex-direction: column; gap: 10px; padding: 2px 2px 11px; }
-  .xray-card__heading h2 { font-size: 17px; }
-  .seg { width: 100%; }
-  .seg__btn { flex: 1; padding: 8px 4px; font-size: 10px; }
-  /* mobile: the mock switches to a narrower, portrait canvas */
-  .xray__frame { aspect-ratio: var(--frame-ratio, 640 / 672); }
-  .xray__stage { --scale: .42 !important; }
+  .xray-card { padding: 10px; border-radius: 13px; }
+  .xray-card__bar { padding: 3px 2px 9px; }
+  .xray-card__kicker { font-size: 8.5px; letter-spacing: .1em; }
+  .xray-card__heading h2 { margin-top: 3px; font-size: 16px; letter-spacing: -.03em; }
+  /* mobile: the scaled desktop screenshot is replaced by a native mock */
+  .xray__frame { display: none; }
+  .xray-mobile {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f110d;
+  }
+  .xray-mobile [data-mobile] { display: none; }
+  .xray[data-mode="before"] .xray-mobile [data-mobile="before"],
+  .xray[data-mode="xray"] .xray-mobile [data-mobile="before"] { display: flex; }
+  .xray[data-mode="after"] .xray-mobile [data-mobile="after"] { display: flex; }
+
+  .xray-mobile__after {
+    flex-direction: column;
+    padding: 16px 18px 18px;
+    color: var(--text);
+    background: radial-gradient(90% 70% at 100% 0%, #242b1e, transparent 60%), #10130d;
+  }
+  .xray-mobile__label {
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: rgba(197, 248, 68, .12);
+    color: var(--lime);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .xray-mobile__label--bad { background: rgba(255, 138, 92, .16); color: #ffc2a5; }
+  .xray-mobile__photo {
+    width: 100%;
+    height: 132px;
+    order: 5;
+    margin: 12px 0;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .xray-mobile__eyebrow { order: 1; color: #a3ac97; font-size: 9.5px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+  .xray-mobile__title { order: 2; margin: 7px 0 6px; font-size: 23px; font-weight: 560; letter-spacing: -.05em; line-height: 1.08; }
+  .xray-mobile__title em { font-family: var(--font-serif); font-style: italic; color: var(--lime); }
+  .xray-mobile__text { order: 3; color: #98a08f; font-size: 12px; line-height: 1.5; }
+  .xray-mobile__row { order: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .xray-mobile__cta { padding: 10px 13px; border-radius: 6px; background: var(--lime); color: #12140f; font-size: 12px; font-weight: 680; }
+  .xray-mobile__badge { padding: 6px 9px; border: 1px solid rgba(197, 248, 68, .35); border-radius: 99px; color: var(--lime); font-size: 10px; font-weight: 650; }
+
+  .xray-mobile__before {
+    flex-direction: column;
+    padding: 10px;
+    gap: 6px;
+    background: #d7dbd0;
+    color: #232a1d;
+  }
+  .xray-mobile__before .xray-mobile__label { margin-bottom: 2px; }
+  .xray-mobile__browser {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 7px;
+    border-radius: 3px;
+    background: #e7eadf;
+    border: 1px solid #b3baa8;
+    color: #4b5346;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+  }
+  .xray-mobile__browser em { color: #8a3d2c; font-style: normal; }
+  .xray-mobile__bhead {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 8px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #3b5a32, #2a4320);
+    color: #f2f4e8;
+    font-family: Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .xray-mobile__bhead small { margin-top: 2px; font-size: 7.5px; font-weight: 400; opacity: .7; }
+  .xray-mobile__bmenu { padding: 4px 7px; background: #dfe3d7; color: #2c4a7a; font-family: Arial, sans-serif; font-size: 7.5px; text-decoration: underline; }
+  .xray-mobile__btick { padding: 4px 7px; background: #c0392b; color: #ffe9a8; font-family: Arial, sans-serif; font-size: 8px; font-weight: 700; }
+  .xray-mobile__bh1 { font-family: "Times New Roman", serif; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .xray-mobile__btext { font-family: "Times New Roman", serif; font-size: 9.5px; line-height: 1.45; color: #3e4637; }
+  .xray-mobile__bphoto { position: relative; display: block; height: 84px; border: 3px solid #fff; overflow: hidden; }
+  .xray-mobile__bphoto img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) contrast(.9); transform: scale(1.16); }
+  .xray-mobile__bphoto em { position: absolute; right: 3px; bottom: 2px; color: #fff; font-family: Arial, sans-serif; font-size: 6.5px; font-style: normal; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+  .xray-mobile__bprice {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 7px;
+    border: 1px solid #9aa28f;
+    background: #e6e9dc;
+    color: #333a2d;
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    line-height: 1.4;
+  }
+  .xray-mobile__bprice em { color: #a33a2a; font-style: normal; }
+  .xray-mobile__blink { color: #2f6b2f; font-family: Arial, sans-serif; font-size: 8px; text-decoration: underline; }
+  .xray-mobile__bfoot { padding-top: 3px; border-top: 1px solid #b0b7a7; color: #5a6353; font-family: Arial, sans-serif; font-size: 7px; }
+
+  .xray-card__bar { padding-bottom: 9px; }
+  .xray-card__heading h2 { font-size: 16.5px; }
+  .xray-diag { margin-top: 9px; }
+
+  /* the old desktop-scaled tuning no longer applies */
+  .mock--good, .xray__layer--before .mock, .xray__layer--after .mock { padding-top: 0; }
 
   .mock--good { padding: 0 22px; }
   .good__nav { height: 56px; gap: 14px; }
@@ -3043,17 +3126,20 @@ i, em { font-style: normal; }
   .bad__map { height: 34px; margin: 0 10px; font-size: 7.5px; }
   .bad__foot { margin-top: 7px; padding: 5px 10px; font-size: 6.5px; }
 
-  /* scaled canvas: keep defects tappable and shrink the label */
-  [data-screen-label]::before { padding: 5px 10px; font-size: 8.5px; letter-spacing: .06em; }
-  .xray__layer--before .mock,
-  .xray__layer--after .mock { padding-top: 26px; }
-  .xspot { border-width: 2px; }
-  .xray-diag { flex-wrap: wrap; gap: 8px 10px; padding-top: 10px; }
-  .xray-legend { order: 3; max-width: 100%; justify-content: flex-start; }
-  .xray__switch { margin-left: auto; }
-  .xray-legend button { font-size: 9.5px; padding: 4px 8px; }
-  .xray-mini__btn { min-height: 42px; }
-  .xray-diag { min-height: 0; padding: 10px 11px; }
+  .xray-diag {
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 0;
+    margin-top: 9px;
+    padding: 11px 0 0;
+  }
+  .xray-legend { order: 1; width: 100%; justify-content: flex-start; gap: 5px; }
+  .xray-legend button { padding: 6px 9px; font-size: 10px; }
+  .xray-diag__body { order: 2; flex: 1 1 100%; }
+  .xray-diag__body strong { font-size: 12.5px; }
+  .xray-diag__body p { font-size: 11.5px; line-height: 1.5; }
+  .xray__switch { order: 3; width: 100%; margin-left: 0; }
+  .xray__switch button { flex: 1; min-height: 38px; font-size: 12px; }
   .xray-diag__hint { display: none; }
   .xray-diag__body strong { font-size: 11.5px; }
   .xray-diag__body p { font-size: 10.5px; }
@@ -3191,7 +3277,6 @@ i, em { font-style: normal; }
   .hero h1 { font-size: 2.15rem; }
   .header-cta { font-size: 11px; padding: 0 10px; }
   .brand__caption { font-size: 7px; }
-  .seg__btn { font-size: 9px; }
   .problem-card__badge { font-size: 8px; }
   .case-custom button { padding: 0 9px; font-size: 11px; }
   .footer-grid { grid-template-columns: 1fr; }
