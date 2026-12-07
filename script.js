@@ -357,26 +357,27 @@
     const diagNum = doc.querySelector('.xray-diag__num');
     const diagTitle = doc.querySelector('#xray-diag-title');
     const diagText = doc.querySelector('#xray-diag-text');
-    const hotspots = Array.from(xray.querySelectorAll('.hotspot'));
+    const hotspots = Array.from(xray.querySelectorAll('.xspot'));
+    const legendButtons = Array.from(xray.querySelectorAll('.xray-legend button'));
     const modeButtons = Array.from(xray.parentElement.querySelectorAll('.seg__btn'));
     const miniButtons = Array.from(xray.parentElement.querySelectorAll('.xray-mini__btn'));
 
     const NOTES = [
       {
-        title: 'Мелкий шрифт и каша на первом экране',
-        text: 'Клиент не понимает за 3 секунды, что вы предлагаете и почему это выгодно. Он не читает — он уходит искать понятнее.'
+        title: '1 · Мелкий шрифт и каша на первом экране',
+        text: 'Десять ссылок, бегущая строка и стена текста: за 3 секунды клиент не понимает, что вы предлагаете и почему это выгодно. Он уходит искать понятнее.'
       },
       {
-        title: 'Кнопка связи спрятана в подвале',
-        text: 'До контакта — три экрана и десять пунктов меню. На таком пути теряется до 60% обращений, особенно с телефона.'
+        title: '2 · Кнопка связи спрятана в подвале',
+        text: 'До контакта — несколько экранов и десять пунктов меню, а рабочая кнопка ведёт на нерабочий WhatsApp. На таком пути теряется до 60% обращений.'
       },
       {
-        title: 'Тяжёлые картинки: 4,8 сек на мобильном интернете',
-        text: 'Фото по 2–3 МБ грузятся дольше, чем человек готов ждать. Каждая секунда задержки — заметная доля отказов.'
+        title: '3 · Тяжёлые картинки: 4,8 секунды на мобильном',
+        text: 'Фото по 2,4 МБ и сжатый баннер грузятся дольше, чем человек готов ждать. Каждая секунда задержки — заметная доля отказов.'
       },
       {
-        title: 'Неактуальные цены и битая ссылка на мессенджер',
-        text: 'Старый прайс и нерабочий WhatsApp подрывают доверие: клиент сомневается в бизнесе ещё до первого разговора.'
+        title: '4 · Старые цены и битые ссылки',
+        text: 'Прайс «действителен на 2019 год», ссылки на партнёров и вакансии ведут в никуда. Клиент сомневается в бизнесе ещё до первого разговора.'
       }
     ];
 
@@ -522,6 +523,11 @@
       if (diagText) diagText.textContent = note.text;
       diag?.classList.add('is-active');
       hotspots.forEach((spot, i) => spot.classList.toggle('is-active', i === index));
+      legendButtons.forEach((button, i) => {
+        const active = i === index;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
     };
 
     hotspots.forEach((spot) => {
@@ -532,6 +538,13 @@
       });
       spot.addEventListener('focus', () => showNote(index));
       spot.addEventListener('click', () => showNote(index));
+    });
+
+    legendButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (xray.dataset.mode === 'after') setMode('xray');
+        showNote(Number(button.dataset.note));
+      });
     });
 
     modeButtons.forEach((btn) => {
