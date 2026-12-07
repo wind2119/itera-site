@@ -764,7 +764,7 @@ i, em { font-style: normal; }
   box-shadow: 0 2px 10px rgba(197, 248, 68, .25);
 }
 
-.xray { --split: 56%; position: relative; }
+.xray { position: relative; }
 
 .xray__frame {
   position: relative;
@@ -796,11 +796,10 @@ i, em { font-style: normal; }
   overflow: hidden;
 }
 .xray__layer--after { z-index: 1; }
-.xray__layer--before {
-  z-index: 2;
-  clip-path: inset(0 calc(100% - var(--split)) 0 0);
-  will-change: clip-path;
-}
+.xray__layer--before { z-index: 2; }
+.xray[data-mode="before"] .xray__layer--after,
+.xray[data-mode="xray"] .xray__layer--after { visibility: hidden; }
+.xray[data-mode="after"] .xray__layer--before { visibility: hidden; }
 
 .mock { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
 
@@ -887,7 +886,7 @@ i, em { font-style: normal; }
 .good__photo {
   width: 100%;
   height: 100%;
-  max-height: 372px;
+  max-height: 400px;
   object-fit: cover;
   border-radius: 12px;
   filter: saturate(1.03) contrast(1.02);
@@ -1141,117 +1140,73 @@ i, em { font-style: normal; }
 }
 .bad__foot b { text-decoration: underline; }
 
-/* ---------------- handle & split label ---------------- */
-.xray__handle {
+/* ---------------- screen labels + defect highlights ----------------
+   Spots are appended by JS onto the real mock elements, which own
+   position:relative, so highlights always frame the actual problem. */
+[data-screen-label]::before {
+  content: attr(data-screen-label);
   position: absolute;
-  z-index: 6;
-  top: 0; bottom: 0;
-  left: var(--split);
-  width: 46px;
-  margin-left: -23px;
-  cursor: ew-resize;
-  touch-action: none;
-}
-.xray__handle::before {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0; left: 50%;
-  width: 2px;
-  transform: translateX(-50%);
-  background: var(--lime);
-  box-shadow: 0 0 16px rgba(197, 248, 68, .6);
-}
-.xray__grip {
-  position: absolute;
-  top: 50%; left: 50%;
-  display: flex;
-  width: 52px; height: 52px;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--lime);
-  color: #12140f;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .45), 0 0 0 6px rgba(197, 248, 68, .15);
-  transition: transform .2s var(--spring), box-shadow .2s ease;
-}
-.xray__grip i { font-style: normal; font-size: 13px; opacity: .5; }
-.xray__grip b { font-size: 14px; font-weight: 700; }
-.xray__handle:hover .xray__grip,
-.xray__handle:focus-visible .xray__grip {
-  transform: translate(-50%, -50%) scale(1.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 0 0 9px rgba(197, 248, 68, .13);
-}
-.xray__handle:focus-visible { outline: none; }
-
-/* label only on the "before" side, never over the clean version */
-.xray__tag {
-  position: absolute;
-  z-index: 4;
-  top: 12px;
-  padding: 5px 12px;
-  border-radius: 5px;
+  z-index: 7;
+  left: 0; right: 0; top: 0;
+  padding: 7px 14px;
+  background: rgba(10, 12, 9, .82);
+  color: #e7e9dd;
   font-family: var(--font-sans);
   font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .16em;
+  font-weight: 650;
+  letter-spacing: .09em;
   text-transform: uppercase;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(238, 242, 228, .1);
   pointer-events: none;
-  transition: opacity .25s ease;
 }
-.xray__tag--before {
-  left: 50px;
-  background: rgba(38, 12, 8, .55);
-  color: #ffd8c4;
-  border: 1px solid rgba(239, 138, 96, .45);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
+[data-screen-label="До · типичный сайт автосервиса из 2012-го"]::before { color: #ffcbb2; }
 
-/* ---------------- defect highlights ---------------- */
+.xray__layer--before .mock { padding-top: 33px; }
+.xray__layer--after .mock { padding-top: 33px; }
+
+.xray__layer [data-spot] { position: relative; }
+
 .xspot {
   position: absolute;
-  z-index: 5;
-  top: var(--y);
-  left: var(--x);
-  width: 46px;
-  height: 46px;
+  z-index: 6;
+  display: block;
   padding: 0;
-  transform: translate(-50%, -50%);
-  border: 1.5px dashed rgba(239, 138, 96, .95);
-  border-radius: 10px;
-  background: rgba(239, 138, 96, .12);
-  box-shadow: 0 0 0 4px rgba(239, 138, 96, .08);
+  border: 1.5px dashed rgba(255, 138, 92, .95);
+  border-radius: 8px;
+  background: rgba(255, 138, 92, .1);
+  box-shadow: 0 0 0 4px rgba(255, 138, 92, .07);
+  pointer-events: auto;
+  animation: spot-in .45s var(--ease-out) both;
   transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease;
 }
 .xspot::before {
   content: "";
   position: absolute;
   inset: -1.5px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(239, 138, 96, .55);
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 138, 92, .5);
   animation: spot-pulse 2.6s var(--ease-out) infinite;
 }
-.xspot:nth-of-type(2)::before { animation-delay: .55s; }
-.xspot:nth-of-type(3)::before { animation-delay: 1.1s; }
-.xspot:nth-of-type(4)::before { animation-delay: 1.65s; }
+.xspot[data-note="1"]::before { animation-delay: .5s; }
+.xspot[data-note="2"]::before { animation-delay: 1s; }
+.xspot[data-note="3"]::before { animation-delay: 1.5s; }
 @keyframes spot-pulse {
-  0%   { transform: scale(1); opacity: .8; }
-  70%  { transform: scale(1.18); opacity: 0; }
-  100% { transform: scale(1.18); opacity: 0; }
+  0%   { transform: scale(1); opacity: .75; }
+  70%  { transform: scale(1.14); opacity: 0; }
+  100% { transform: scale(1.14); opacity: 0; }
 }
+@keyframes spot-in { from { opacity: 0; } }
 .xspot:hover,
 .xspot.is-active {
   border-style: solid;
-  border-color: #ffb08a;
-  background: rgba(239, 138, 96, .2);
-  box-shadow: 0 0 0 5px rgba(239, 138, 96, .12), 0 0 24px rgba(239, 138, 96, .35);
+  border-color: #ffb590;
+  background: rgba(255, 138, 92, .18);
+  box-shadow: 0 0 0 4px rgba(255, 138, 92, .12), 0 0 26px rgba(255, 138, 92, .35);
 }
-.xspot:focus-visible { outline: 2px solid #ffb08a; outline-offset: 3px; }
-.xray[data-mode="after"] .xray-legend button { border-color: var(--line); color: var(--muted-2); }
-.xray[data-mode="after"] .xspot,
-.xray[data-mode="after"] .xray__tag--before { opacity: 0; pointer-events: none; }
+.xspot:focus-visible { outline: 2px solid #ffb590; outline-offset: 3px; }
+.xray[data-mode="after"] .xray__layer--before .xspot { opacity: 0; pointer-events: none; }
 
 /* ---------------- diagnoses bar ---------------- */
 .xray-diag {
@@ -1305,6 +1260,31 @@ i, em { font-style: normal; }
   background: rgba(239, 138, 96, .12);
   color: #ffcdb4;
 }
+
+.xray__switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: rgba(0, 0, 0, .3);
+}
+.xray__switch button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+.xray__switch button:hover { color: var(--text); }
+.xray__switch button.is-active { background: rgba(255, 255, 255, .1); color: var(--text); }
+.xray__switch button.is-active[data-screen="before"] { background: rgba(255, 138, 92, .18); color: #ffcbb2; }
+.xray__switch button.is-active[data-screen="after"] { background: rgba(197, 248, 68, .18); color: var(--lime); }
 
 .xray-mini { display: none; }
 
@@ -3064,11 +3044,14 @@ i, em { font-style: normal; }
   .bad__foot { margin-top: 7px; padding: 5px 10px; font-size: 6.5px; }
 
   /* scaled canvas: keep defects tappable and shrink the label */
-  .xspot { width: 34px; height: 34px; border-width: 2px; }
-  .xray__tag { top: 8px; left: 34px; padding: 4px 9px; font-size: 9px; border-width: 1px; }
-  .xray__grip { width: 44px; height: 44px; }
-  .xray-diag { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 10px; }
-  .xray-legend { justify-content: flex-start; }
+  [data-screen-label]::before { padding: 5px 10px; font-size: 8.5px; letter-spacing: .06em; }
+  .xray__layer--before .mock,
+  .xray__layer--after .mock { padding-top: 26px; }
+  .xspot { border-width: 2px; }
+  .xray-diag { flex-wrap: wrap; gap: 8px 10px; padding-top: 10px; }
+  .xray-legend { order: 3; max-width: 100%; justify-content: flex-start; }
+  .xray__switch { margin-left: auto; }
+  .xray-legend button { font-size: 9.5px; padding: 4px 8px; }
   .xray-mini__btn { min-height: 42px; }
   .xray-diag { min-height: 0; padding: 10px 11px; }
   .xray-diag__hint { display: none; }

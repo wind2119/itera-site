@@ -136,12 +136,12 @@
                 </div>
               </div>
 
-              <div class="xray" id="xray" data-split="56">
+              <div class="xray" id="xray">
                 <div class="xray__frame">
                   <div class="xray__stage" id="xray-stage">
 
                     <!-- AFTER: rebuilt first screen -->
-                    <div class="xray__layer xray__layer--after">
+                    <div class="xray__layer xray__layer--after" data-screen-label="После · новый первый экран">
                       <div class="mock mock--good">
                         <div class="good__nav">
                           <span class="good__logo">МОТОР<em>36</em></span>
@@ -151,7 +151,7 @@
                         <div class="good__main">
                           <div class="good__copy">
                             <span class="good__eyebrow"><i></i> АВТОСЕРВИС В ВОРОНЕЖЕ</span>
-                            <span class="good__title">Починим <em>сегодня</em> —<br>заберёте завтра.</span>
+                            <span class="good__title" data-spot="0">Починим <em>сегодня</em> —<br>заберёте завтра.</span>
                             <span class="good__sub">Диагностика бесплатно, смета до начала работ и гарантия 2&nbsp;года. Без «перезвоним позже».</span>
                             <span class="good__actions">
                               <span class="good__cta">Записаться за 30 секунд</span>
@@ -180,7 +180,7 @@
                     </div>
 
                     <!-- BEFORE: legacy first screen -->
-                    <div class="xray__layer xray__layer--before">
+                    <div class="xray__layer xray__layer--before" data-screen-label="До · типичный сайт автосервиса из 2012-го">
                       <div class="mock mock--bad">
                         <div class="bad__browser">
                           <span class="bad__dot"></span>
@@ -195,7 +195,7 @@
                         <div class="bad__ticker">АКЦИЯ!!! СКИДКА 10% НА ВСЁ!!! ЗВОНИТЕ СЕЙЧАС!!! &nbsp;·&nbsp; АКЦИЯ!!! ШИНОМОНТАЖ В ПОДАРОК!!! &nbsp;·&nbsp; ЗВОНИТЕ: 8 (900) 000-00-00 &nbsp;·&nbsp;</div>
                         <div class="bad__grid">
                           <div class="bad__col">
-                            <span class="bad__h1">Автосервис недорого!<br>Качественно и быстро!</span>
+                            <span class="bad__h1" data-spot="0">Автосервис недорого!<br>Качественно и быстро!</span>
                             <span class="bad__p">Мы уже более 15 лет успешно осуществляем ремонт автомобилей всех марок. Индивидуальный подход к каждому клиенту, огромный опыт специалистов, доступные цены и высокое качество работ. Работаем без выходных, звоните заранее.</span>
                             <span class="bad__links">Прайс-лист · Галерея · Отзывы · Вакансии · Карта сайта · Партнёры · Оплата · Оптовым клиентам</span>
                             <span class="bad__more">Подробнее...</span>
@@ -203,11 +203,11 @@
                             <span class="bad__caption">Клиенты нашего автосервиса</span>
                           </div>
                           <div class="bad__col bad__col--aside">
-                            <span class="bad__photo">
+                            <span class="bad__photo" data-spot="2">
                               <img src="assets/bad-shop-blurry.jpg" width="440" height="247" alt="" loading="lazy" decoding="async">
                               <em>фото1.jpg · 2,4 МБ</em>
                             </span>
-                            <div class="bad__table">
+                            <div class="bad__table" data-spot="3">
                               <span class="bad__table-title">ПРАЙС-ЛИСТ</span>
                               <span>Замена масла — от 1 500 руб.</span>
                               <span>Шиномонтаж — от 900 руб.</span>
@@ -220,33 +220,21 @@
                             <span class="bad__news-item">Мы переехали! Новый адрес — ул. Ленина, 14</span>
                             <span class="bad__news-item">Скидка на шиномонтаж до конца месяца</span>
                             <span class="bad__news-item">Вакансия: требуется автомеханик</span>
-                            <span class="bad__thumb">
+                            <span class="bad__thumb" data-spot="2">
                               <img src="assets/bad-shop-pixel.jpg" width="210" height="165" alt="" loading="lazy" decoding="async">
                               <em>баннер.gif</em>
                             </span>
                             <span class="bad__ctr"><b>0,3%</b> кликают кнопку</span>
                           </div>
                         </div>
-                        <div class="bad__map">
+                        <div class="bad__map" data-spot="1">
                           <span>Схема проезда</span>
                           <i>схема.jpg · 800 × 600</i>
                         </div>
-                        <div class="bad__foot">© 2012 Автосервис «Мотор» · Разработка: web-studio-vrn.ru · Счётчик посещений: 000842 · <b>Вернуться наверх</b></div>
+                        <div class="bad__foot" data-spot="1">© 2012 Автосервис «Мотор» · Разработка: web-studio-vrn.ru · Счётчик посещений: 000842 · <b>Вернуться наверх</b></div>
                       </div>
                     </div>
 
-                    <div class="xray__handle" id="xray-handle" role="slider" tabindex="0"
-                         aria-label="Ползунок сравнения: типичный сайт и версия Itera"
-                         aria-valuemin="0" aria-valuemax="100" aria-valuenow="56" aria-valuetext="56% типичного сайта">
-                      <span class="xray__grip" aria-hidden="true"><i>‹</i><b>⇆</b><i>›</i></span>
-                    </div>
-
-                    <span class="xray__tag xray__tag--before">До</span>
-
-                    <button class="xspot" type="button" style="--x:13%;--y:35%" data-note="0" aria-label="Ошибка 1: мелкий текст и каша на первом экране"></button>
-                    <button class="xspot" type="button" style="--x:55%;--y:58%" data-note="1" aria-label="Ошибка 2: кнопка связи спрятана в подвале"></button>
-                    <button class="xspot" type="button" style="--x:85.5%;--y:32%" data-note="2" aria-label="Ошибка 3: тяжёлые картинки, загрузка 4,8 секунды"></button>
-                    <button class="xspot" type="button" style="--x:86%;--y:74%" data-note="3" aria-label="Ошибка 4: неактуальные цены и битые ссылки"></button>
                   </div>
                 </div>
 
@@ -259,15 +247,15 @@
                   </div>
                   <div class="xray-diag__body">
                     <strong id="xray-diag-title">4 ошибки, каждая стоит заявок</strong>
-                    <p id="xray-diag-text">Наведите на подсвеченные участки плохого сайта — покажем, что именно теряет клиент. Потяните ползунок вправо, чтобы увидеть, как ту же задачу решает Itera.</p>
+                    <p id="xray-diag-text">Наведите на подсвеченные участки плохого сайта — покажем, что теряет клиент. Переключите экран, чтобы увидеть, как ту же задачу решает Itera.</p>
+                  </div>
+                  <div class="xray__switch" role="group" aria-label="Какой экран показывать">
+                    <button class="is-active" type="button" data-screen="before" aria-pressed="true">До</button>
+                    <button type="button" data-screen="after" aria-pressed="false">После</button>
                   </div>
                 </div>
               </div>
 
-              <div class="xray-mini" role="group" aria-label="Быстрое сравнение на телефоне">
-                <button class="xray-mini__btn is-active" type="button" data-mini="before">До редизайна</button>
-                <button class="xray-mini__btn" type="button" data-mini="after">После Itera</button>
-              </div>
             </article>
           </div>
         </div>

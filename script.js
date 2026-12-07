@@ -350,17 +350,16 @@
      ========================================================= */
   const xray = doc.querySelector('#xray');
   if (xray) {
-    const stage = doc.querySelector('#xray-stage');
     const frame = doc.querySelector('.xray__frame');
-    const handle = doc.querySelector('#xray-handle');
+    const stage = doc.querySelector('#xray-stage');
     const diag = doc.querySelector('#xray-diag');
-    const diagNum = doc.querySelector('.xray-diag__num');
     const diagTitle = doc.querySelector('#xray-diag-title');
     const diagText = doc.querySelector('#xray-diag-text');
-    const hotspots = Array.from(xray.querySelectorAll('.xspot'));
-    const legendButtons = Array.from(xray.querySelectorAll('.xray-legend button'));
     const modeButtons = Array.from(xray.parentElement.querySelectorAll('.seg__btn'));
-    const miniButtons = Array.from(xray.parentElement.querySelectorAll('.xray-mini__btn'));
+    const screenButtons = Array.from(xray.querySelectorAll('.xray__switch button'));
+    const legendButtons = Array.from(xray.querySelectorAll('.xray-legend button'));
+
+    const CANVAS = { w: 960, h: 640, mobile: { w: 640, h: 672 } };
 
     const NOTES = [
       {
@@ -381,7 +380,9 @@
       }
     ];
 
-    const CANVAS = { w: 960, h: 640, mobile: { w: 640, h: 672 } };
+    let mode = 'xray';
+    const spots = [];
+    let activeNote = -1;
 
     const fitStage = () => {
       if (!stage || !frame) return;
@@ -391,7 +392,7 @@
       const w = mobile ? CANVAS.mobile.w : CANVAS.w;
       const h = mobile ? CANVAS.mobile.h : CANVAS.h;
       const scale = Math.min(box.width / w, box.height / h);
-      frame.parentElement.style.setProperty('--frame-ratio', `${w} / ${h}`);
+      frame.style.setProperty('--frame-ratio', `${w} / ${h}`);
       stage.style.setProperty('--w', `${w}px`);
       stage.style.setProperty('--h', `${h}px`);
       stage.style.setProperty('--scale', String(scale));
@@ -399,130 +400,62 @@
       stage.style.top = `${(box.height - h * scale) / 2}px`;
     };
 
-    let split = Number(xray.dataset.split) || 56;
-    let mode = 'xray';
-    let tween = 0;
-
-    const render = () => {
-      const value = clamp(split, 0, 100);
-      xray.style.setProperty('--split', `${value}%`);
-      if (handle) {
-        handle.setAttribute('aria-valuenow', String(Math.round(value)));
-        handle.setAttribute('aria-valuetext', `${Math.round(value)}% типичного сайта`);
-      }
-    };
-
-    const setMode = (next, { animate = true } = {}) => {
-      mode = next;
-      xray.dataset.mode = next;
-      modeButtons.forEach((btn) => {
-        const active = btn.dataset.mode === next;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
+    /* ---- highlight regions: pinned to the real mock elements ---- */
+    const buildSpots = () => {
+      if (spots.length) return;
+      const beforeLayer = xray.querySelector('.xray__layer--before');
+      if (!beforeLayer) return;
+      beforeLayer.querySelectorAll('[data-spot]').forEach((target, index) => {
+        const note = Number(target.dataset.spot);
+        const spot = doc.createElement('button');
+        spot.type = 'button';
+        spot.className = 'xspot';
+        spot.dataset.note = String(note);
+        spot.style.animationDelay = `${index * 90}ms`;
+        spot.setAttribute('aria-label', `Ошибка ${note + 1}: ${NOTES[note]?.title.replace(/^\d+ · /, '') || ''}`);
+        spot.addEventListener('pointerenter', (event) => {
+          if (event.pointerType !== 'mouse') return;
+          showNote(note);
+        });
+        spot.addEventListener('focus', () => showNote(note));
+        spot.addEventListener('click', () => {
+          showNote(note);
+          if (mode === 'after') setMode('before');
+        });
+        target.appendChild(spot);
+        spots.push({ spot, target, note });
       });
-      miniButtons.forEach((btn) => {
-        const active = next !== 'xray' && btn.dataset.mini === next;
-        btn.classList.toggle('is-active', active);
-      });
-      const target = next === 'before' ? 100 : next === 'after' ? 0 : 56;
-      window.cancelAnimationFrame(tween);
-      if (!animate || prefersReduced()) {
-        split = target;
-        render();
-        return;
-      }
-      const from = split;
-      const start = performance.now();
-      const duration = 620;
-      const step = (now) => {
-        const t = clamp((now - start) / duration, 0, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        split = from + (target - from) * eased;
-        render();
-        if (t < 1) tween = raf(step);
-      };
-      tween = raf(step);
+      syncSpots();
     };
 
-    /* pointer dragging */
-    let dragging = false;
-    let pointerStartX = 0;
-    let moved = false;
-
-    const splitFromEvent = (clientX) => {
-      const rect = frame.getBoundingClientRect();
-      return clamp(((clientX - rect.left) / rect.width) * 100, 0, 100);
-    };
-
-    const onMove = (event) => {
-      if (!dragging) return;
-      if (Math.abs(event.clientX - pointerStartX) > 2) moved = true;
-      if (!moved) return;
-      split = splitFromEvent(event.clientX);
-      render();
-    };
-
-    const onUp = () => {
-      if (!dragging) return;
-      dragging = false;
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
-      if (moved) {
-        const target = split > 78 ? 'before' : split < 22 ? 'after' : 'xray';
-        setMode(target, { animate: false });
-        split = split > 78 ? 100 : split < 22 ? 0 : split;
-        render();
-      }
-      frame.classList.remove('is-dragging');
-    };
-
-    if (frame) {
-      frame.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('.hotspot')) return;
-        dragging = true;
-        moved = false;
-        window.cancelAnimationFrame(tween);
-        pointerStartX = event.clientX;
-        frame.classList.add('is-dragging');
-        window.addEventListener('pointermove', onMove, { passive: true });
-        window.addEventListener('pointerup', onUp);
-        window.addEventListener('pointercancel', onUp);
-      });
-
-      frame.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('.xray__handle')) {
-          event.preventDefault();
-          handle?.focus({ preventScroll: true });
+    const syncSpots = () => {
+      if (!spots.length) return;
+      const pad = 5;
+      spots.forEach(({ spot, target, note }) => {
+        const width = target.offsetWidth;
+        const height = target.offsetHeight;
+        if (!width || !height) {
+          spot.hidden = true;
+          return;
         }
+        spot.hidden = false;
+        spot.style.left = `${-pad}px`;
+        spot.style.top = `${-pad}px`;
+        spot.style.width = `${width + pad * 2}px`;
+        spot.style.height = `${height + pad * 2}px`;
+        spot.classList.toggle('is-active', note === activeNote);
       });
-    }
+    };
 
-    if (handle) {
-      handle.addEventListener('keydown', (event) => {
-        const stepSize = event.shiftKey ? 10 : 3;
-        let handled = true;
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') split = clamp(split - stepSize, 0, 100);
-        else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') split = clamp(split + stepSize, 0, 100);
-        else if (event.key === 'Home') split = 0;
-        else if (event.key === 'End') split = 100;
-        else handled = false;
-        if (!handled) return;
-        event.preventDefault();
-        render();
-        setMode(split > 78 ? 'before' : split < 22 ? 'after' : 'xray', { animate: false });
-      });
-    }
-
-    /* diagnostics plate */
+    /* ---- diagnosis bar ---- */
     const showNote = (index) => {
       const note = NOTES[index];
       if (!note) return;
-      if (diagNum) diagNum.textContent = `0${index + 1}`;
+      activeNote = index;
       if (diagTitle) diagTitle.textContent = note.title;
       if (diagText) diagText.textContent = note.text;
       diag?.classList.add('is-active');
-      hotspots.forEach((spot, i) => spot.classList.toggle('is-active', i === index));
+      syncSpots();
       legendButtons.forEach((button, i) => {
         const active = i === index;
         button.classList.toggle('is-active', active);
@@ -530,57 +463,73 @@
       });
     };
 
-    hotspots.forEach((spot) => {
-      const index = Number(spot.dataset.note);
-      spot.addEventListener('pointerenter', (event) => {
-        if (event.pointerType !== 'mouse') return;
-        showNote(index);
+    /* ---- mode: before / after / xray ---- */
+    const setMode = (next) => {
+      mode = next;
+      xray.dataset.mode = next;
+      modeButtons.forEach((btn) => {
+        const active = btn.dataset.mode === next;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
-      spot.addEventListener('focus', () => showNote(index));
-      spot.addEventListener('click', () => showNote(index));
-    });
+      screenButtons.forEach((btn) => {
+        const active = btn.dataset.screen === (next === 'xray' ? 'before' : next);
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (next !== 'before') {
+        activeNote = -1;
+        if (diagTitle) diagTitle.textContent = '4 ошибки, каждая стоит заявок';
+        if (diagText) diagText.textContent = 'Переключите экран обратно на «До», чтобы снова разобрать ошибки.';
+        diag?.classList.remove('is-active');
+        legendButtons.forEach((button) => {
+          button.classList.remove('is-active');
+          button.setAttribute('aria-pressed', 'false');
+        });
+      } else if (!diag?.classList.contains('is-active')) {
+        if (diagTitle) diagTitle.textContent = '4 ошибки, каждая стоит заявок';
+        if (diagText) diagText.textContent = 'Наведите на подсвеченные участки плохого сайта — покажем, что теряет клиент.';
+      }
+      syncSpots();
+    };
 
     legendButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        if (xray.dataset.mode === 'after') setMode('xray');
+        if (mode === 'after') setMode('before');
         showNote(Number(button.dataset.note));
       });
     });
-
-    modeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => setMode(btn.dataset.mode));
-    });
-    miniButtons.forEach((btn) => {
-      btn.addEventListener('click', () => setMode(btn.dataset.mini));
-    });
+    modeButtons.forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+    screenButtons.forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.screen)));
 
     const demoButton = doc.querySelector('#hero-demo');
     if (demoButton) {
       demoButton.addEventListener('click', () => {
-        const art = doc.querySelector('.hero__art');
-        if (isMobile()) {
-          art?.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
-          setMode('after');
-          return;
-        }
-        art?.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' });
-        setMode('before', { animate: true });
-        window.setTimeout(() => setMode('xray', { animate: true }), 780);
-        window.setTimeout(() => handle?.focus({ preventScroll: true }), 1450);
+        doc.querySelector('.hero__art')?.scrollIntoView({
+          behavior: prefersReduced() ? 'auto' : 'smooth',
+          block: isMobile() ? 'start' : 'center'
+        });
+        setMode('before');
       });
     }
 
+    buildSpots();
     fitStage();
-    render();
-    setMode('xray', { animate: false });
+    setMode('xray');
 
     if ('ResizeObserver' in window && frame) {
-      new ResizeObserver(fitStage).observe(frame);
+      let spotTimer = 0;
+      new ResizeObserver(() => {
+        fitStage();
+        window.clearTimeout(spotTimer);
+        spotTimer = window.setTimeout(syncSpots, 120);
+      }).observe(frame);
     } else {
-      window.addEventListener('resize', fitStage, { passive: true });
+      window.addEventListener('resize', () => { fitStage(); syncSpots(); }, { passive: true });
     }
     window.addEventListener('resize', fitStage, { passive: true });
-    window.addEventListener('load', fitStage, { once: true });
+    window.addEventListener('load', () => { fitStage(); syncSpots(); }, { once: true });
+    if (doc.fonts?.ready) doc.fonts.ready.then(syncSpots).catch(() => {});
   }
 
   /* =========================================================
