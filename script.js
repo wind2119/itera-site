@@ -37,6 +37,52 @@
         menuToggle.focus();
       }
     });
+
+    // Reset state when the layout switches back to the desktop header.
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 680 && menuToggle.getAttribute('aria-expanded') === 'true') closeMenu();
+    });
+  }
+
+  // Highlight the section currently being read in the navigation.
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+  const trackedSections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+  if (navLinks.length && trackedSections.length && 'IntersectionObserver' in window) {
+    const setActiveLink = (sectionId) => {
+      navLinks.forEach((link) => {
+        const active = link.getAttribute('href') === `#${sectionId}`;
+        link.classList.toggle('is-active', active);
+        if (active) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const visibleSections = new Map();
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleSections.set(entry.target.id, entry.intersectionRatio);
+        } else {
+          visibleSections.delete(entry.target.id);
+        }
+      });
+      let current = '';
+      let bestRatio = 0;
+      visibleSections.forEach((ratio, id) => {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          current = id;
+        }
+      });
+      if (current) setActiveLink(current);
+    }, { threshold: [0.12, 0.3, 0.5], rootMargin: '-82px 0px -45% 0px' });
+
+    trackedSections.forEach((section) => sectionObserver.observe(section));
   }
 
   // Keep the sticky header subtle once the page starts moving.
@@ -180,7 +226,7 @@
   const updateQuizState = () => {
     const ready = Boolean(quizSelections.goal && quizSelections.site);
     if (quizSubmit) quizSubmit.disabled = !ready;
-    if (quizCounter) quizCounter.textContent = ready ? '02 — 02' : (quizSelections.goal || quizSelections.site ? '02 — 02' : '01 — 02');
+    if (quizCounter) quizCounter.textContent = ready ? '02 — 02' : '01 — 02';
   };
 
   quizGroups.forEach((group) => {
@@ -345,6 +391,18 @@
       } finally {
         copyRequestButton.disabled = false;
       }
+    });
+  }
+
+  // Let the visitor return to the form without losing previously entered values.
+  const editRequestButton = document.querySelector('#edit-request');
+  if (editRequestButton && form && successPanel) {
+    editRequestButton.addEventListener('click', () => {
+      successPanel.hidden = true;
+      form.hidden = false;
+      copyFeedback && (copyFeedback.textContent = '');
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => nameInput?.focus({ preventScroll: true }), 350);
     });
   }
 })();
