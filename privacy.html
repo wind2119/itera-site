@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111311">
+  <meta name="theme-color" content="#0D0E0D">
   <meta name="description" content="Как сайт Itera использует данные, которые вы указываете в заявке.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Itera Digital Studio">
@@ -23,67 +23,92 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"><span class="ambient__blob ambient__blob--a"></span><span class="ambient__blob ambient__blob--b"></span></div>
+
   <div class="site-shell">
     <header class="site-header" id="top">
-      <div class="container header-inner">
+      <div class="container site-header__inner">
         <a class="brand" href="index.html" aria-label="Itera — на главную">
-          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.8 21.9 14.1 33.2 18l-11.3 3.9L18 33.2l-3.9-11.3L2.8 18l11.3-3.9L18 2.8Z" fill="currentColor"/><circle cx="18" cy="18" r="3.15" fill="#111311"/></svg>
-          <span class="brand-name">itera<span class="brand-period">.</span></span>
-          <span class="brand-caption">digital studio</span>
+          <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.8 21.9 14.1 33.2 18l-11.3 3.9L18 33.2l-3.9-11.3L2.8 18l11.3-3.9L18 2.8Z" fill="currentColor"/><circle cx="18" cy="18" r="3.15" fill="#0D0E0D"/></svg>
+          <span class="brand__name">itera<span class="brand__dot">.</span></span>
+          <span class="brand__caption">digital studio</span>
         </a>
-        <a class="header-cta" href="index.html">На главную <span aria-hidden="true">↗</span></a>
+        <a class="header-cta" href="index.html" data-magnetic>На главную <span aria-hidden="true">↗</span></a>
       </div>
+      <span class="scroll-progress" aria-hidden="true"></span>
     </header>
 
     <main class="privacy-main" id="main">
       <div class="container">
         <div class="privacy-heading">
-          <p class="section-kicker"><span>ИТЕРА</span> / ПРОЗРАЧНОСТЬ</p>
+          <p class="kicker"><span>ИТЕРА</span> / Прозрачность</p>
           <h1>Политика конфиденциальности</h1>
           <p>Здесь объясняем, что происходит с данными, которые вы указываете в форме на сайте itera-digital.ru.</p>
         </div>
         <article class="privacy-content">
-          <p><b>Последнее обновление: 5 декабря 2026 года.</b></p>
+          <p><b>Последнее обновление: 7 декабря 2026 года.</b></p>
 
-          <h2>Что делает форма на сайте</h2>
-          <p>Сайт размещён как статическая страница и сам по себе не отправляет введённые в форму данные на сервер Itera и не сохраняет их в базе. Проверка полей выполняется в вашем браузере.</p>
-          <p>После нажатия «Подготовить заявку» страница собирает текст обращения и показывает его для проверки. Вы можете скопировать этот текст или открыть подготовленное письмо на адрес <a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a>. Письмо не отправляется автоматически: вы сами проверяете и отправляете его из своего почтового приложения.</p>
+          <h2>Что происходит при отправке формы</h2>
+          <p>Проверка полей выполняется в вашем браузере. После нажатия «Отправить заявку» данные отправляются на защищённый серверный обработчик сайта (функция <code>/api/lead</code>) и пересылаются в рабочий чат студии в Telegram. Почтовый клиент больше не открывается.</p>
+          <p>Если серверный обработчик недоступен, сайт не отправляет данные повторно и не подменяет результат: вы увидите предложение продублировать заявку в Telegram — сообщение уйдёт только после вашего подтверждения.</p>
+          <p>Передача идёт по HTTPS. Заявка хранится в переписке студии столько, сколько нужно для обсуждения проекта и выполнения работ, после чего удаляется по запросу.</p>
 
-          <h2>Какие данные можно указать</h2>
-          <p>Имя, телефон или имя пользователя Telegram, ссылку на сайт либо описание ниши, а также выбранную задачу. Пожалуйста, не указывайте в форме специальные категории персональных данных и сведения, которые не нужны для обсуждения проекта.</p>
+          <h2>Какие данные мы получаем</h2>
+          <ul>
+            <li>имя, которое вы указали;</li>
+            <li>телефон или имя пользователя Telegram;</li>
+            <li>ссылку на сайт либо описание ниши;</li>
+            <li>выбранную задачу и отметки, сделанные в интерактивных блоках (например, расчёт в калькуляторе);</li>
+            <li>служебные сведения: дату и время отправки, адрес страницы.</li>
+          </ul>
+          <p>Пожалуйста, не указывайте в форме специальные категории персональных данных и сведения, которые не нужны для обсуждения проекта.</p>
 
-          <h2>Копирование заявки</h2>
-          <p>Если вы нажимаете «Скопировать текст заявки», браузер пытается скопировать подготовленное сообщение в буфер обмена. Действие выполняется только по вашему нажатию.</p>
+          <h2>Кнопка «Обсудить сразу в Telegram»</h2>
+          <p>Она формирует текст заявки, копирует его в буфер обмена и открывает чат студии в Telegram. Сообщение отправляется только тогда, когда вы сами нажмёте «Отправить» в Telegram. Обработка данных внутри Telegram регулируется правилами этого сервиса.</p>
+
+          <h2>«Проверить URL» и калькулятор</h2>
+          <p>Калькулятор упущенной выручки считает всё прямо в браузере и никуда не отправляет введённые числа. Экспресс-проверка адреса по умолчанию выполняется целиком в браузере; если включён серверный сканер, введённый адрес передаётся в Google PageSpeed Insights для технической проверки.</p>
 
           <h2>Cookies и аналитика</h2>
-          <p>В текущей версии сайта нет рекламных пикселей, встроенной аналитики и обязательных cookies. Если в будущем подключатся внешние сервисы, эта политика будет обновлена до их включения.</p>
+          <p>В текущей версии сайта нет рекламных пикселей и обязательных cookies. Если в будущем подключатся внешние сервисы аналитики, эта политика будет обновлена до их включения.</p>
 
           <h2>Как связаться по вопросам данных</h2>
-          <p>Напишите на <a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a>. Обратите внимание: при отправке письма ваш почтовый сервис будет обрабатывать данные согласно собственным правилам и политике конфиденциальности.</p>
-
-          <p>Эта страница описывает работу текущей статической версии сайта. Перед подключением серверного приёма заявок или внешних сервисов порядок обработки данных необходимо дополнить и обновить.</p>
+          <p>Напишите на <a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a> — удалим заявку или ответим на вопросы об обработке данных.</p>
         </article>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-main">
-          <div class="footer-brand-block">
+        <div class="footer-grid">
+          <div class="footer-brand">
             <a class="brand brand--footer" href="index.html" aria-label="Itera — на главную">
-              <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.8 21.9 14.1 33.2 18l-11.3 3.9L18 33.2l-3.9-11.3L2.8 18l11.3-3.9L18 2.8Z" fill="currentColor"/><circle cx="18" cy="18" r="3.15" fill="#111311"/></svg>
-              <span class="brand-name">itera<span class="brand-period">.</span></span>
-              <span class="brand-caption">digital studio</span>
+              <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.8 21.9 14.1 33.2 18l-11.3 3.9L18 33.2l-3.9-11.3L2.8 18l11.3-3.9L18 2.8Z" fill="currentColor"/><circle cx="18" cy="18" r="3.15" fill="#0D0E0D"/></svg>
+              <span class="brand__name">itera<span class="brand__dot">.</span></span>
+              <span class="brand__caption">digital studio</span>
             </a>
             <p>Сайты для бизнеса,<br>которому важен результат.</p>
           </div>
-          <div class="footer-column"><span>НАВИГАЦИЯ</span><a href="index.html#services">Услуги</a><a href="index.html#process">Как работаем</a><a href="index.html#cases">Примеры</a><a href="index.html#brief">Заявка</a></div>
-          <div class="footer-column"><span>СВЯЗЬ</span><a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a><a href="https://itera-digital.ru">itera-digital.ru <span aria-hidden="true">↗</span></a></div>
-          <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+          <nav class="footer-col" aria-label="Навигация в подвале">
+            <span>Навигация</span>
+            <a href="index.html#diagnostics">Диагностика</a>
+            <a href="index.html#services">Услуги</a>
+            <a href="index.html#process">Процесс</a>
+            <a href="index.html#examples">Разборы</a>
+            <a href="index.html#brief">Заявка</a>
+          </nav>
+          <div class="footer-col">
+            <span>Связь</span>
+            <a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a>
+            <a href="https://t.me/iteradigital" target="_blank" rel="noopener noreferrer">Telegram @iteradigital <span aria-hidden="true">↗</span></a>
+            <a href="https://itera-digital.ru">itera-digital.ru <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div class="footer-bottom"><span>© <span data-year>2026</span> Itera Digital Studio</span><a href="privacy.html">Политика конфиденциальности</a><span>Сделано с вниманием к деталям <i>✳</i></span></div>
+        <div class="footer-bottom"><span>© <span data-year>2026</span> Itera Digital Studio</span><a href="privacy.html">Политика конфиденциальности</a><span>Сделано с вниманием к деталям <i aria-hidden="true">✳</i></span></div>
       </div>
     </footer>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

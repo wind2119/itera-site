@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111311">
-  <meta name="description" content="Itera помогает локальному бизнесу получать больше заявок: аудит сайта, лендинги и сайты под ключ, SEO-основа и подключение форм.">
+  <meta name="theme-color" content="#0D0E0D">
+  <meta name="description" content="Itera — веб-студия для локального бизнеса: аудит сайта, лендинги под ключ, SEO-основа и подключение форм. Показываем, где сайт теряет заявки, и собираем сайт, который работает.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Itera Digital Studio">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Itera — сайты, которые приводят к заявке">
-  <meta property="og:description" content="Продуманные сайты для локального бизнеса: понятный оффер, быстрый мобильный опыт и короткий путь к обращению.">
+  <meta property="og:title" content="Itera — сайт, который приводит к заявке">
+  <meta property="og:description" content="Интерактивный рентген первого экрана, калькулятор упущенной выручки и понятный путь от идеи до запуска.">
   <meta property="og:url" content="https://itera-digital.ru/">
   <meta property="og:image" content="https://itera-digital.ru/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Itera — сайты, которые приводят к заявке">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Itera — сайты, которые приводят к заявке">
-  <meta name="twitter:description" content="Продуманные сайты для локального бизнеса: понятный оффер, быстрый мобильный опыт и короткий путь к обращению.">
+  <meta name="twitter:title" content="Itera — сайт, который приводит к заявке">
+  <meta name="twitter:description" content="Интерактивный рентген первого экрана, калькулятор упущенной выручки и понятный путь от идеи до запуска.">
   <meta name="twitter:image" content="https://itera-digital.ru/og-image.png">
   <link rel="canonical" href="https://itera-digital.ru/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <title>Itera — сайты, которые приводят к заявке</title>
+  <title>Itera — сайт, который приводит к заявке</title>
   <script>document.documentElement.classList.add('js');</script>
   <script src="script.js" defer></script>
   <script type="application/ld+json">
@@ -43,7 +43,7 @@
         "@type": "WebSite",
         "@id": "https://itera-digital.ru/#website",
         "url": "https://itera-digital.ru/",
-        "name": "Itera — сайты, которые приводят к заявке",
+        "name": "Itera — сайт, который приводит к заявке",
         "inLanguage": "ru-RU",
         "publisher": { "@id": "https://itera-digital.ru/#organization" }
       }
@@ -53,347 +53,627 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__blob ambient__blob--a"></span>
+    <span class="ambient__blob ambient__blob--b"></span>
+    <span class="ambient__blob ambient__blob--c"></span>
+  </div>
+
   <div class="site-shell">
     <header class="site-header" id="top">
-      <div class="container header-inner">
+      <div class="container site-header__inner">
         <a class="brand" href="#top" aria-label="Itera — на главную">
-          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true">
             <path d="M18 2.8 21.9 14.1 33.2 18l-11.3 3.9L18 33.2l-3.9-11.3L2.8 18l11.3-3.9L18 2.8Z" fill="currentColor"/>
-            <circle cx="18" cy="18" r="3.15" fill="#111311"/>
+            <circle cx="18" cy="18" r="3.15" fill="#0D0E0D"/>
           </svg>
-          <span class="brand-name">itera<span class="brand-period">.</span></span>
-          <span class="brand-caption">digital studio</span>
+          <span class="brand__name">itera<span class="brand__dot">.</span></span>
+          <span class="brand__caption">digital studio</span>
         </a>
+
+        <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+          <a href="#diagnostics"><span>01</span> Диагностика</a>
+          <a href="#services"><span>02</span> Услуги</a>
+          <a href="#process"><span>03</span> Процесс</a>
+          <a href="#examples"><span>04</span> Разборы</a>
+        </nav>
+
+        <a class="header-cta" href="#brief" data-magnetic>Обсудить проект <span aria-hidden="true">↗</span></a>
 
         <button class="menu-toggle" type="button" aria-label="Открыть навигацию" aria-expanded="false" aria-controls="primary-nav">
           <span></span><span></span>
         </button>
-        <nav class="primary-nav" id="primary-nav" aria-label="Основная навигация">
-          <a href="#services">Услуги</a>
-          <a href="#process">Как работаем</a>
-          <a href="#cases">Примеры</a>
-        </nav>
-        <a class="header-cta" href="#brief">Обсудить проект <span aria-hidden="true">↗</span></a>
       </div>
+      <span class="scroll-progress" aria-hidden="true"></span>
     </header>
 
     <main id="main">
+      <!-- HERO -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="container hero-container">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="status-dot"></span> Веб-студия для локального бизнеса</p>
-            <h1 id="hero-title">Сайт, который<br><span class="accent-word">приводит к заявке.</span></h1>
-            <p class="hero-description">Помогаем бизнесу быть понятным с первого экрана, быстро работать на телефоне и не терять клиентов по пути к обращению.</p>
-            <div class="hero-actions">
-              <a class="button button--lime" href="#brief">Рассчитать мой проект <span aria-hidden="true">↗</span></a>
-              <a class="button button--quiet" href="#services">Посмотреть услуги и кейсы <span aria-hidden="true">↓</span></a>
+        <div class="hero__grid-bg" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Веб-студия для локального бизнеса</p>
+            <h1 id="hero-title">Сайт, который<br><span class="italic">приводит</span><br>к заявке.</h1>
+            <p class="hero__lede">Помогаем бизнесу быть понятным с первого экрана, быстро открываться на телефоне и вести клиента к обращению — без лишних шагов.</p>
+            <div class="hero__actions">
+              <a class="btn btn--lime" href="#brief" data-magnetic>
+                <span class="btn__text">Рассчитать мой проект</span>
+                <span class="btn__icon" aria-hidden="true">↗</span>
+              </a>
+              <button class="btn btn--quiet" type="button" id="hero-demo" data-magnetic>
+                <span class="btn__text">Посмотреть разбор До/После</span>
+                <span class="btn__icon" aria-hidden="true">↓</span>
+              </button>
             </div>
-            <div class="hero-footnote">
-              <span class="hero-footnote__mark" aria-hidden="true">↳</span>
-              <span>Без шаблонных обещаний. Сначала находим, что мешает клиенту выбрать вас.</span>
+            <div class="hero__trust">
+              <span class="hero__trust-mark" aria-hidden="true">↳</span>
+              <span>Сначала находим, что мешает клиенту выбрать вас. Потом делаем сайт.</span>
             </div>
-            <div class="hero-tags">
-              <span>Стратегия</span><i aria-hidden="true"></i><span>Дизайн</span><i aria-hidden="true"></i><span>Разработка</span><i aria-hidden="true"></i><span>Запуск</span>
+            <div class="hero__stages" aria-label="Этапы работы студии">
+              <span class="stage" tabindex="0" data-tip="Аудитория, оффер, структура страницы и смыслы первого экрана">Стратегия</span>
+              <i aria-hidden="true"></i>
+              <span class="stage" tabindex="0" data-tip="Визуальный язык, типографика, сетка и макеты под мобильные">Дизайн</span>
+              <i aria-hidden="true"></i>
+              <span class="stage" tabindex="0" data-tip="Чистый код, адаптивность, формы, скорость и базовая SEO-основа">Разработка</span>
+              <i aria-hidden="true"></i>
+              <span class="stage" tabindex="0" data-tip="Домен, аналитика, проверка ссылок и передача инструкции по работе с сайтом">Запуск</span>
             </div>
           </div>
 
-          <div class="hero-art" role="img" aria-label="Иллюстрация структуры продающей страницы и мобильной версии сайта">
-            <div class="art-glow" aria-hidden="true"></div>
-            <div class="art-orbit art-orbit--one" aria-hidden="true"></div>
-            <div class="art-orbit art-orbit--two" aria-hidden="true"></div>
-
-            <div class="project-steps-card" aria-hidden="true">
-              <span class="mini-label">ПУТЬ К ЗАЯВКЕ</span>
-              <div class="step-row"><span class="step-number">01</span><span>Понятный оффер</span><span class="step-check">✓</span></div>
-              <div class="step-row"><span class="step-number">02</span><span>Доверие к бренду</span><span class="step-check">✓</span></div>
-              <div class="step-row"><span class="step-number">03</span><span>Удобный контакт</span><span class="step-check">↗</span></div>
-            </div>
-
-            <div class="browser-window" aria-hidden="true">
-              <div class="browser-bar">
-                <div class="browser-dots"><b></b><b></b><b></b></div>
-                <span class="browser-address">itera.studio / концепция</span>
-                <span class="browser-menu-mark">···</span>
-              </div>
-              <div class="mock-page">
-                <div class="mock-nav">
-                  <span class="mock-logo">FORMA<span> / МАСТЕРСКАЯ</span></span>
-                  <span class="mock-nav-link">Проекты&nbsp;&nbsp; О нас</span>
-                  <span class="mock-nav-cta">Связаться <span>↗</span></span>
+          <div class="hero__art">
+            <article class="xray-card" aria-labelledby="xray-title">
+              <div class="xray-card__bar">
+                <div class="xray-card__heading">
+                  <span class="xray-card__kicker">Интерактивный разбор · тяните ползунок</span>
+                  <h2 id="xray-title">Рентген первого экрана</h2>
                 </div>
-                <div class="mock-layout">
-                  <div class="mock-copy">
-                    <span class="mock-overline"><b></b> МЕБЕЛЬ ПО ВАШИМ РАЗМЕРАМ</span>
-                    <span class="mock-heading">Место,<br>созданное<br><em>под вас.</em></span>
-                    <p>От первого замера до установки — один понятный процесс.</p>
-                    <span class="mock-button">Обсудить проект <b>↗</b></span>
-                    <span class="mock-promise">Замер · проект · установка</span>
+                <div class="seg" role="group" aria-label="Режим просмотра разбора">
+                  <button class="seg__btn" type="button" data-mode="before" aria-pressed="false">Типичный сайт</button>
+                  <button class="seg__btn" type="button" data-mode="after" aria-pressed="false">Версия Itera</button>
+                  <button class="seg__btn is-active" type="button" data-mode="xray" aria-pressed="true">Рентген ошибок</button>
+                </div>
+              </div>
+
+              <div class="xray" id="xray" data-split="56">
+                <div class="xray__stage" id="xray-stage">
+                  <!-- AFTER: editorial, clean version -->
+                  <div class="xray__layer xray__layer--after">
+                    <div class="good">
+                      <div class="good__top">
+                        <span class="good__logo">МОТОР<em>36</em></span>
+                        <span class="good__nav">Услуги&nbsp;&nbsp;&nbsp;Цены&nbsp;&nbsp;&nbsp;Отзывы</span>
+                        <span class="good__cta">Записаться <b>↗</b></span>
+                      </div>
+                      <div class="good__hero">
+                        <div class="good__copy">
+                          <span class="good__eyebrow"><i></i> АВТОСЕРВИС В ВОРОНЕЖЕ</span>
+                          <span class="good__title">Починим <em>сегодня</em> —<br>заберёте завтра.</span>
+                          <span class="good__text">Диагностика бесплатно, фиксированная смета и гарантия 2 года. Без «перезвоним позже».</span>
+                          <span class="good__actions"><span class="good__btn">Записаться за 30 секунд ↗</span><span class="good__phone">+7 900 000-00-00</span></span>
+                          <span class="good__trust">4,9 Яндекс · 6 лет · 12 400 авто</span>
+                        </div>
+                        <div class="good__slot">
+                          <span class="good__slot-label">СВОБОДНО СЕГОДНЯ</span>
+                          <span class="good__time">12:00 <i>✓</i></span>
+                          <span class="good__time">15:30 <i>✓</i></span>
+                          <span class="good__time good__time--off">18:00 <b>занято</b></span>
+                          <span class="good__slot-note">Онлайн-запись · 1 клик</span>
+                        </div>
+                      </div>
+                      <div class="good__stats">
+                        <span class="good__stat good__stat--speed"><b>99</b>/100 PageSpeed</span>
+                        <span class="good__stat good__stat--conv">+38% <small>к заявкам с мобильных</small></span>
+                        <span class="good__stat">Смета до начала работ</span>
+                      </div>
+                    </div>
                   </div>
-                  <div class="mock-photo">
-                    <div class="mock-sun"></div>
-                    <div class="mock-arch"></div>
-                    <div class="mock-cabinet"><span></span><span></span><span></span></div>
-                    <div class="mock-plant"><i></i><i></i><i></i><b></b></div>
-                    <span class="mock-photo-caption">01 / ПРИМЕР ПОДАЧИ</span>
+
+                  <!-- BEFORE: cluttered old-school version -->
+                  <div class="xray__layer xray__layer--before">
+                    <div class="bad">
+                      <div class="bad__top">
+                        <span class="bad__logo">АВТОСЕРВИС «МОТОР»</span>
+                        <span class="bad__nav">Главная&nbsp;|&nbsp;О нас&nbsp;|&nbsp;Услуги&nbsp;|&nbsp;Цены&nbsp;|&nbsp;Фотогалерея&nbsp;|&nbsp;Контакты</span>
+                      </div>
+                      <div class="bad__marquee">АКЦИЯ!!! СКИДКА 10% НА ВСЁ!!! ЗВОНИТЕ СЕЙЧАС!!!</div>
+                      <div class="bad__body">
+                        <div class="bad__main">
+                          <span class="bad__headline">Автосервис недорого!<br>Качественно и быстро!</span>
+                          <span class="bad__text">Мы уже более 15 лет успешно осуществляем ремонт автомобилей всех марок. Индивидуальный подход к каждому клиенту, огромный опыт специалистов, доступные цены и высокое качество работ.</span>
+                          <span class="bad__links">Прайс-лист · Галерея · Отзывы · Вакансии · Карта сайта · Партнёры</span>
+                          <span class="bad__btn">Подробнее...</span>
+                          <span class="bad__wa">Написать в WhatsApp</span>
+                        </div>
+                        <div class="bad__side">
+                          <div class="bad__photo"><span>фото1.jpg · 2,4 МБ</span></div>
+                          <div class="bad__price">
+                            <span>Замена масла — от 1 500 руб.</span>
+                            <span>Шиномонтаж — от 900 руб.</span>
+                            <span>Развал-схождение — 1 200 руб.</span>
+                            <em>Цены действительны на 2019 г.</em>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="bad__foot">+7 (900) 000-00-00 · ул. Ленина, 14 · пн–пт 9:00–18:00 · сайт сделан в 2012 году</div>
+                    </div>
+                  </div>
+
+                  <span class="xray__tag xray__tag--before">ДО</span>
+                  <span class="xray__tag xray__tag--after">ПОСЛЕ · ITERA</span>
+
+                  <button class="hotspot" type="button" style="--x:14%;--y:31%" data-note="0" aria-label="Ошибка 1: мелкий шрифт и каша на первом экране"><span>1</span></button>
+                  <button class="hotspot" type="button" style="--x:31%;--y:91%" data-note="1" aria-label="Ошибка 2: кнопка связи спрятана в подвале"><span>2</span></button>
+                  <button class="hotspot" type="button" style="--x:37%;--y:52%" data-note="2" aria-label="Ошибка 3: тяжёлые картинки, загрузка 4,8 секунды"><span>3</span></button>
+                  <button class="hotspot" type="button" style="--x:17%;--y:71%" data-note="3" aria-label="Ошибка 4: неактуальные цены и битая ссылка"><span>4</span></button>
+
+                  <div class="xray__handle" id="xray-handle" role="slider" tabindex="0"
+                       aria-label="Ползунок сравнения: типичный сайт и версия Itera"
+                       aria-valuemin="0" aria-valuemax="100" aria-valuenow="56" aria-valuetext="56% типичного сайта">
+                    <span class="xray__grip" aria-hidden="true"><i>‹</i><b>⇆</b><i>›</i></span>
                   </div>
                 </div>
-                <div class="mock-bottom"><span>ИЗГОТОВЛЕНИЕ ПО РАЗМЕРУ</span><span>СВОЯ МАСТЕРСКАЯ</span><span>ПОНЯТНЫЕ ЭТАПЫ</span></div>
-              </div>
-            </div>
 
-            <div class="phone-preview" aria-hidden="true">
-              <div class="phone-speaker"></div>
-              <div class="phone-screen">
-                <div class="phone-topline"><span>FORMA</span><span>☰</span></div>
-                <div class="phone-image"><i></i><b></b></div>
-                <span class="phone-overline">МЕБЕЛЬ НА ЗАКАЗ</span>
-                <span class="phone-headline">Пространство<br>вашего ритма.</span>
-                <span class="phone-text">Подберём решение под ваш дом.</span>
-                <span class="phone-button">Обсудить проект <b>↗</b></span>
-                <span class="phone-meta">ОТ ЗАМЕРА ДО УСТАНОВКИ</span>
+                <div class="xray-diag" id="xray-diag" aria-live="polite">
+                  <span class="xray-diag__num">01</span>
+                  <div class="xray-diag__body">
+                    <strong id="xray-diag-title">Наведите на маркер</strong>
+                    <p id="xray-diag-text">Каждая ошибка на типичном сайте стоит заявок. Нажмите на цифру — покажем, что именно теряет клиент.</p>
+                  </div>
+                  <span class="xray-diag__hint" aria-hidden="true">4 ошибки</span>
+                </div>
               </div>
-            </div>
 
-            <div class="hero-notification" aria-hidden="true">
-              <span class="notification-icon">↗</span>
-              <span><b>Короче путь к контакту</b><small>Каждый экран знает свою задачу</small></span>
-              <span class="notification-pulse"></span>
-            </div>
-            <span class="art-index" aria-hidden="true">ЦИФРОВАЯ СРЕДА / 001</span>
+              <div class="xray-mini" role="group" aria-label="Быстрое сравнение на телефоне">
+                <button class="xray-mini__btn is-active" type="button" data-mini="before">До редизайна</button>
+                <button class="xray-mini__btn" type="button" data-mini="after">После Itera</button>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="container hero-bottomline" aria-hidden="true">
+        <div class="container hero__bottom" aria-hidden="true">
           <span>Продумываем не только внешний вид</span>
-          <span class="bottomline-arrow">↓</span>
-          <span>Но и то, что человек сделает дальше</span>
-          <span class="bottomline-rule"></span>
+          <span class="hero__bottom-arrow">↓</span>
+          <span>но и то, что человек сделает дальше</span>
+          <span class="hero__bottom-rule"></span>
         </div>
       </section>
 
-      <section class="section problems-section" id="why" aria-labelledby="problems-title">
+      <!-- 01 PROBLEMS -->
+      <section class="section problems" id="diagnostics" aria-labelledby="problems-title">
         <div class="container">
-          <div class="section-heading section-heading--split">
+          <div class="section-head section-head--split">
             <div>
-              <p class="section-kicker"><span>01</span> / ТОЧКИ ПОТЕРИ</p>
-              <h2 id="problems-title">Сайт может быть<br>тихой причиной<br><span class="muted-word">потери клиентов.</span></h2>
+              <p class="kicker"><span>01</span> / Точки потери</p>
+              <h2 id="problems-title">Сайт может быть<br>тихой причиной<br><span class="muted">потери клиентов.</span></h2>
             </div>
             <p class="section-intro">Человек уже заинтересовался — но не нашёл ответа, не дождался загрузки или не понял, как связаться. Мы убираем эти барьеры до того, как они станут упущенной заявкой.</p>
           </div>
 
-          <div class="problem-grid">
-            <article class="problem-card">
-              <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5h14v11H5zM8 10h8M8 13h5M8 16h2"/><path d="m16.5 15.5 2 2 3.5-4"/></svg></span>
-              <span class="problem-index">01</span>
+          <div class="card-grid" data-spotlight>
+            <article class="card problem-card">
+              <span class="problem-card__badge">−40% лидов</span>
+              <span class="problem-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 6.5h14v11H5zM8 10h8M8 13h5M8 16h2"/><path d="m16.5 15.5 2 2 3.5-4"/></svg>
+              </span>
+              <span class="problem-card__index">01</span>
               <h3>Обратиться некуда</h3>
               <p>Нет формы, телефон спрятан, ссылка на мессенджер не открывается — интерес не превращается в диалог.</p>
             </article>
-            <article class="problem-card">
-              <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 7h.01M11 7h.01"/><path d="m9 14 2 2 4-4"/></svg></span>
-              <span class="problem-index">02</span>
+            <article class="card problem-card">
+              <span class="problem-card__badge">битый UX</span>
+              <span class="problem-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM10 6h4"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="problem-card__index">02</span>
               <h3>На телефоне неудобно</h3>
               <p>Мелкий текст, тяжёлые блоки и кнопки не по размеру заставляют искать более простой вариант.</p>
             </article>
-            <article class="problem-card">
-              <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5 4 4M18.5 5.5 20 4"/></svg></span>
-              <span class="problem-index">03</span>
+            <article class="card problem-card">
+              <span class="problem-card__badge">&gt;3 сек ожидания</span>
+              <span class="problem-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5 4 4M18.5 5.5 20 4"/></svg>
+              </span>
+              <span class="problem-card__index">03</span>
               <h3>Страница медленно грузится</h3>
               <p>Пока сайт открывает тяжёлые блоки, клиент уже возвращается в поиск и выбирает конкурента.</p>
             </article>
-            <article class="problem-card">
-              <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h3"/><path d="m16 14 2 2 3-3"/></svg></span>
-              <span class="problem-index">04</span>
+            <article class="card problem-card">
+              <span class="problem-card__badge">−25% доверия</span>
+              <span class="problem-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h3"/><path d="m16 14 2 2 3-3"/></svg>
+              </span>
+              <span class="problem-card__index">04</span>
               <h3>Информация устарела</h3>
               <p>Старые цены, адреса или график работы создают сомнения ещё до первого разговора.</p>
             </article>
-            <article class="problem-card problem-card--accent">
-              <span class="problem-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/><path d="m15 16 2 2 4-4"/></svg></span>
-              <span class="problem-index">05</span>
+            <article class="card problem-card">
+              <span class="problem-card__badge">потерянные переходы</span>
+              <span class="problem-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/><path d="m15 16 2 2 4-4"/></svg>
+              </span>
+              <span class="problem-card__index">05</span>
               <h3>Ссылки ведут в никуда</h3>
-              <p>Проверим кнопки, формы, карту и контактные ссылки — и сделаем следующий шаг очевидным.</p>
+              <p>Битые кнопки, нерабочая карта и форма, которая не отправляется, — деньги, ушедшие в пустоту.</p>
+            </article>
+
+            <article class="problem-cta">
+              <div class="problem-cta__top">
+                <span class="problem-cta__index">06</span>
+                <span class="problem-cta__mark" aria-hidden="true">✳</span>
+              </div>
+              <h3>Узнали свой сайт хотя бы в 2 пунктах?</h3>
+              <p>Это уже повод проверить воронку целиком — от первого экрана до кнопки «отправить».</p>
+              <a class="problem-cta__link" href="#brief" data-service-task="Аудит и поиск точек потери заявок">Найти все точки потери <span aria-hidden="true">→</span></a>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section services-section" id="services" aria-labelledby="services-title">
+      <!-- 02 SERVICES -->
+      <section class="section services" id="services" aria-labelledby="services-title">
         <div class="container">
-          <div class="section-heading section-heading--split section-heading--services">
+          <div class="section-head section-head--split">
             <div>
-              <p class="section-kicker"><span>02</span> / ЧЕМ ПОМОЖЕМ</p>
-              <h2 id="services-title">Не «сделать сайт».<br><span class="accent-word">Решить задачу.</span></h2>
+              <p class="kicker"><span>02</span> / Чем поможем</p>
+              <h2 id="services-title">Не «сделать сайт».<br><span class="italic">Решить задачу.</span></h2>
             </div>
             <p class="section-intro">Собираем только то, что помогает клиенту понять ценность бизнеса и быстро оставить заявку. Можно начать с одного шага — не обязательно заказывать всё сразу.</p>
           </div>
 
-          <div class="service-grid">
-            <article class="service-card">
-              <div class="service-top"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10h5M8 13h3"/></svg></span><span class="service-number">01 / РАЗОБРАТЬ</span></div>
+          <div class="service-grid" data-spotlight>
+            <article class="card service-card">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10h5M8 13h3"/></svg></span>
+                <span class="service-card__num">01 / Разобрать</span>
+              </div>
               <h3>Аудит сайта</h3>
               <p>Найдём места, где посетители теряются: первый экран, мобильная версия, скорость, контакты и путь к заявке.</p>
-              <div class="service-result"><span>На выходе</span><b>Короткий список правок по приоритету</b></div>
-              <a class="service-link" href="#brief" aria-label="Обсудить аудит сайта">Обсудить задачу <span aria-hidden="true">↗</span></a>
+              <span class="service-card__time"><i aria-hidden="true">◷</i> 1–2 дня</span>
+              <div class="service-card__out"><span>На выходе</span><b>Короткий список правок по приоритету</b></div>
+              <a class="service-link" href="#brief" data-service-task="Аудит и поиск точек потери заявок">Обсудить задачу <span aria-hidden="true">↗</span></a>
             </article>
-            <article class="service-card">
-              <div class="service-top"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 8h17M7 6h.01M10 6h.01M8 12h8M8 15h5"/></svg></span><span class="service-number">02 / СОЗДАТЬ</span></div>
+
+            <article class="card service-card service-card--flagship">
+              <span class="service-card__flag">Самый частый выбор</span>
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 8h17M7 6h.01M10 6h.01M8 12h8M8 15h5"/></svg></span>
+                <span class="service-card__num">02 / Создать</span>
+              </div>
               <h3>Сайт под ключ</h3>
               <p>Лендинг или компактный сайт с ясной структурой, выразительным дизайном и удобной мобильной версией.</p>
-              <div class="service-result"><span>На выходе</span><b>Готовый сайт, который можно запускать</b></div>
-              <a class="service-link" href="#brief" aria-label="Обсудить разработку сайта">Обсудить задачу <span aria-hidden="true">↗</span></a>
+              <span class="service-card__time"><i aria-hidden="true">◷</i> 5–10 дней</span>
+              <div class="service-card__out"><span>На выходе</span><b>Готовый сайт, который можно запускать</b></div>
+              <a class="service-link" href="#brief" data-service-task="Сайт или лендинг с нуля">Обсудить задачу <span aria-hidden="true">↗</span></a>
             </article>
-            <article class="service-card">
-              <div class="service-top"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5h16M6 16V8M12 16V4.5M18 16v-5"/><path d="m5 6 6-3 6 4 3-2"/></svg></span><span class="service-number">03 / ПОДГОТОВИТЬ</span></div>
+
+            <article class="card service-card">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5h16M6 16V8M12 16V4.5M18 16v-5"/><path d="m5 6 6-3 6 4 3-2"/></svg></span>
+                <span class="service-card__num">03 / Подготовить</span>
+              </div>
               <h3>SEO-основа</h3>
               <p>Настроим заголовки, описания страниц и понятную структуру, чтобы поисковику было легче прочитать сайт.</p>
-              <div class="service-result"><span>На выходе</span><b>Аккуратная базовая оптимизация</b></div>
-              <a class="service-link" href="#brief" aria-label="Обсудить базовую SEO-настройку">Обсудить задачу <span aria-hidden="true">↗</span></a>
+              <span class="service-card__time"><i aria-hidden="true">◷</i> 2–3 дня</span>
+              <div class="service-card__out"><span>На выходе</span><b>Аккуратная базовая оптимизация</b></div>
+              <a class="service-link" href="#brief" data-service-task="Базовая SEO-настройка">Обсудить задачу <span aria-hidden="true">↗</span></a>
             </article>
-            <article class="service-card">
-              <div class="service-top"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M8 9h8M8 12h5"/><path d="m15 18 2 2 4-4"/></svg></span><span class="service-number">04 / ПОДКЛЮЧИТЬ</span></div>
+
+            <article class="card service-card">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M8 9h8M8 12h5"/><path d="m15 18 2 2 4-4"/></svg></span>
+                <span class="service-card__num">04 / Подключить</span>
+              </div>
               <h3>Формы и контакты</h3>
               <p>Свяжем формы с нужным каналом, проверим телефонные ссылки и упростим клиенту первое сообщение.</p>
-              <div class="service-result"><span>На выходе</span><b>Рабочий путь от страницы до обращения</b></div>
-              <a class="service-link" href="#brief" aria-label="Обсудить подключение форм и контактов">Обсудить задачу <span aria-hidden="true">↗</span></a>
+              <span class="service-card__time"><i aria-hidden="true">◷</i> 1 день</span>
+              <div class="service-card__out"><span>На выходе</span><b>Рабочий путь от страницы до обращения</b></div>
+              <a class="service-link" href="#brief" data-service-task="Подключить формы и контакты">Обсудить задачу <span aria-hidden="true">↗</span></a>
             </article>
           </div>
-          <p class="services-note"><span>Не знаете, с чего начать?</span> Разберём ситуацию и предложим самый полезный первый шаг. <a href="#brief">Начать с короткого разговора <span aria-hidden="true">↗</span></a></p>
+
+          <a class="helper-bar" href="#brief" data-service-task="Пока хочу посоветоваться">
+            <span class="helper-bar__mark" aria-hidden="true">↳</span>
+            <span class="helper-bar__text"><b>Не знаете, с чего начать?</b> Разберём ситуацию и предложим самый полезный первый шаг.</span>
+            <span class="helper-bar__link">Начать с короткого разговора <span aria-hidden="true">↗</span></span>
+          </a>
         </div>
       </section>
 
-      <section class="section process-section" id="process" aria-labelledby="process-title">
+      <!-- 03 PROCESS -->
+      <section class="section process" id="process" aria-labelledby="process-title" data-process>
         <div class="container">
-          <div class="section-heading section-heading--split">
+          <div class="section-head section-head--split">
             <div>
-              <p class="section-kicker"><span>03</span> / ПОНЯТНЫЙ ПРОЦЕСС</p>
-              <h2 id="process-title">От первого вопроса<br><span class="muted-word">до запуска.</span></h2>
+              <p class="kicker"><span>03</span> / Понятный процесс</p>
+              <h2 id="process-title">От первого вопроса<br><span class="italic">до запуска.</span></h2>
             </div>
             <p class="section-intro">Без загадочных этапов и сюрпризов в конце. До начала работы фиксируем объём, сроки и то, как поймём, что задача решена.</p>
           </div>
 
-          <div class="process-grid">
-            <article class="process-card">
-              <span class="process-number">01</span>
-              <span class="process-symbol" aria-hidden="true">↘</span>
-              <h3>Разбираемся</h3>
-              <p>Обсуждаем бизнес, клиентов и текущую ситуацию. Смотрим сайт, если он уже есть.</p>
-              <span class="process-deliverable">Результат: ясная задача</span>
-            </article>
-            <article class="process-card">
-              <span class="process-number">02</span>
-              <span class="process-symbol" aria-hidden="true">⌘</span>
-              <h3>Собираем структуру</h3>
-              <p>Формулируем оффер и раскладываем страницу так, чтобы каждый блок отвечал на вопрос клиента.</p>
-              <span class="process-deliverable">Результат: прототип и план</span>
-            </article>
-            <article class="process-card">
-              <span class="process-number">03</span>
-              <span class="process-symbol" aria-hidden="true">✳</span>
-              <h3>Создаём и проверяем</h3>
-              <p>Делаем дизайн и разработку, проверяем мобильные экраны, формы, ссылки и базовую SEO-настройку.</p>
-              <span class="process-deliverable">Результат: готовый сайт</span>
-            </article>
-            <article class="process-card">
-              <span class="process-number">04</span>
-              <span class="process-symbol" aria-hidden="true">↗</span>
-              <h3>Запускаем</h3>
-              <p>Публикуем сайт, показываем, как им пользоваться, и остаёмся на связи по вопросам после запуска.</p>
-              <span class="process-deliverable">Результат: передача и поддержка</span>
-            </article>
+          <div class="process__body">
+            <div class="process-track" aria-hidden="true">
+              <span class="process-track__base"></span>
+              <span class="process-track__fill"></span>
+              <i class="process-node" data-node="0"></i>
+              <i class="process-node" data-node="1"></i>
+              <i class="process-node" data-node="2"></i>
+              <i class="process-node" data-node="3"></i>
+            </div>
+
+            <div class="process-grid">
+              <span class="process-mobile-rail" aria-hidden="true"><i></i></span>
+
+              <article class="process-card" data-step="0">
+                <span class="process-card__num">01</span>
+                <span class="process-card__symbol" aria-hidden="true">↘</span>
+                <h3>Разбираемся</h3>
+                <p>Обсуждаем бизнес, клиентов и текущую ситуацию. Смотрим сайт, если он уже есть.</p>
+                <button class="process-artifact" type="button" aria-expanded="false" aria-controls="preview-1">
+                  Результат: ясная задача <span aria-hidden="true">+</span>
+                </button>
+                <div class="process-preview" id="preview-1">
+                  <span class="preview-kicker">Артефакт этапа</span>
+                  <strong>Бриф на одну страницу</strong>
+                  <div class="preview-chips"><span>Ниша</span><span>География</span><span>Цель</span><span>Оффер</span></div>
+                  <span class="preview-note">Согласуем, что считаем результатом.</span>
+                </div>
+              </article>
+
+              <article class="process-card" data-step="1">
+                <span class="process-card__num">02</span>
+                <span class="process-card__symbol" aria-hidden="true">⌘</span>
+                <h3>Собираем структуру</h3>
+                <p>Формулируем оффер и раскладываем страницу так, чтобы каждый блок отвечал на вопрос клиента.</p>
+                <button class="process-artifact" type="button" aria-expanded="false" aria-controls="preview-2">
+                  Результат: прототип и план <span aria-hidden="true">+</span>
+                </button>
+                <div class="process-preview" id="preview-2">
+                  <span class="preview-kicker">Артефакт этапа</span>
+                  <strong>Схема страницы</strong>
+                  <div class="preview-wire">
+                    <i class="preview-wire__hero"></i>
+                    <i></i><i></i><i></i>
+                  </div>
+                  <span class="preview-note">Каждый блок — с задачей и смыслом.</span>
+                </div>
+              </article>
+
+              <article class="process-card" data-step="2">
+                <span class="process-card__num">03</span>
+                <span class="process-card__symbol" aria-hidden="true">✳</span>
+                <h3>Создаём и проверяем</h3>
+                <p>Делаем дизайн и разработку, проверяем мобильные экраны, формы, ссылки и базовую SEO-настройку.</p>
+                <button class="process-artifact" type="button" aria-expanded="false" aria-controls="preview-3">
+                  Результат: готовый сайт <span aria-hidden="true">+</span>
+                </button>
+                <div class="process-preview" id="preview-3">
+                  <span class="preview-kicker">Артефакт этапа</span>
+                  <strong>Чек-лист перед запуском</strong>
+                  <ul class="preview-check">
+                    <li>Мобильная версия от 360px</li>
+                    <li>Формы и ссылки работают</li>
+                    <li>Скорость и базовое SEO</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="process-card" data-step="3">
+                <span class="process-card__num">04</span>
+                <span class="process-card__symbol" aria-hidden="true">↗</span>
+                <h3>Запускаем</h3>
+                <p>Публикуем сайт, показываем, как им пользоваться, и остаёмся на связи по вопросам после запуска.</p>
+                <button class="process-artifact" type="button" aria-expanded="false" aria-controls="preview-4">
+                  Результат: передача и поддержка <span aria-hidden="true">+</span>
+                </button>
+                <div class="process-preview" id="preview-4">
+                  <span class="preview-kicker">Артефакт этапа</span>
+                  <strong>Передача проекта</strong>
+                  <ul class="preview-check">
+                    <li>Домен и аналитика</li>
+                    <li>Инструкция по правкам</li>
+                    <li>Срок поддержки после запуска</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
           </div>
-          <div class="process-foot"><span class="process-foot-line"></span><span>Каждый этап согласуем до того, как двигаться дальше.</span></div>
+          <div class="process-foot"><span class="process-foot__line"></span><span>Каждый этап согласуем до того, как двигаться дальше.</span></div>
         </div>
       </section>
 
-      <section class="section cases-section" id="cases" aria-labelledby="cases-title">
+      <!-- 04 NICHE GENERATOR -->
+      <section class="section cases" id="examples" aria-labelledby="cases-title">
         <div class="container">
-          <div class="section-heading section-heading--split">
+          <div class="section-head section-head--split">
             <div>
-              <p class="section-kicker"><span>04</span> / КАК МЕНЯЕТСЯ ПОДАЧА</p>
-              <h2 id="cases-title">Хорошая структура<br><span class="accent-word">снимает вопросы.</span></h2>
+              <p class="kicker"><span>04</span> / Как меняется подача</p>
+              <h2 id="cases-title">Хорошая структура<br><span class="italic">снимает вопросы.</span></h2>
             </div>
-            <p class="section-intro">Пока здесь не опубликованы клиентские кейсы — и мы не будем придумывать цифры. Ниже интерактивные примеры того, как может измениться подача.</p>
+            <p class="section-intro">Показываем на наглядных разборах, как перестройка первого экрана, структуры и пути к кнопке превращает случайного посетителя в заявку.</p>
           </div>
 
-          <div class="case-tabs" role="tablist" aria-label="Выберите пример ниши">
-            <button class="case-tab is-active" id="case-tab-repair" type="button" role="tab" aria-selected="true" aria-controls="case-content" data-case="repair">Ремонт и услуги</button>
-            <button class="case-tab" id="case-tab-cafe" type="button" role="tab" aria-selected="false" aria-controls="case-content" data-case="cafe" tabindex="-1">Кафе и локальные места</button>
-            <button class="case-tab" id="case-tab-expert" type="button" role="tab" aria-selected="false" aria-controls="case-content" data-case="expert" tabindex="-1">Практика и эксперты</button>
+          <div class="case-toolbar">
+            <div class="case-tabs" role="tablist" aria-label="Выберите нишу для разбора">
+              <button class="case-tab is-active" id="tab-repair" type="button" role="tab" aria-selected="true" aria-controls="case-panel" data-preset="repair">Ремонт и услуги</button>
+              <button class="case-tab" id="tab-cafe" type="button" role="tab" aria-selected="false" aria-controls="case-panel" tabindex="-1" data-preset="cafe">Кафе и локальные места</button>
+              <button class="case-tab" id="tab-expert" type="button" role="tab" aria-selected="false" aria-controls="case-panel" tabindex="-1" data-preset="expert">Практика и эксперты</button>
+            </div>
+            <form class="case-custom" id="case-custom">
+              <label class="sr-only" id="case-niche-label" for="case-niche">Ваша ниша</label>
+              <input id="case-niche" type="text" maxlength="60" placeholder="Ваша ниша: автосервис, барбершоп, стоматология…" autocomplete="off">
+              <button type="submit">Применить <span aria-hidden="true">↵</span></button>
+            </form>
           </div>
 
-          <div class="case-comparison" id="case-content" role="tabpanel" aria-labelledby="case-tab-repair" tabindex="0" aria-live="polite">
+          <div class="case-grid" id="case-panel" role="tabpanel" aria-labelledby="tab-repair" tabindex="0">
             <article class="case-card case-card--before">
-              <div class="case-card-top"><span class="case-state-dot"></span><span class="case-label">ДО / ТИПИЧНАЯ ПРОБЛЕМА</span><span class="case-tag">Сценарий</span></div>
-              <h3 data-case-before-title>«Ремонт под ключ. Качественно и недорого»</h3>
-              <p data-case-before-text>Посетитель не понимает, какие работы вы берёте, как устроен процесс и что делать дальше.</p>
-              <div class="case-example case-example--before"><span class="example-line example-line--long"></span><span class="example-line"></span><span class="example-line example-line--short"></span><span class="example-action">Кнопка потерялась ↓</span></div>
+              <div class="case-card__top"><span class="case-dot"></span><span class="case-label">До / типичная проблема</span><span class="case-tag">Как у конкурентов</span></div>
+              <h3 data-before-title>«Ремонт под ключ. Качественно и недорого»</h3>
+              <p data-before-text>Посетитель не понимает, какие работы вы берёте, как устроен процесс и что делать дальше.</p>
+              <div class="case-sample case-sample--before">
+                <span class="sample-line sample-line--long"></span>
+                <span class="sample-line"></span>
+                <span class="sample-line sample-line--short"></span>
+                <span class="sample-tags"><i>нет цены</i><i>кнопка потерялась</i><i>текст-стена</i></span>
+              </div>
             </article>
-            <div class="case-shift" aria-hidden="true"><span>↗</span><small>СМЕЩАЕМ ФОКУС</small></div>
+
+            <div class="case-shift" aria-hidden="true"><span>↗</span><small>СМЕНА ФОКУСА</small></div>
+
             <article class="case-card case-card--after">
-              <div class="case-card-top"><span class="case-state-dot"></span><span class="case-label">ПОСЛЕ / ПОНЯТНАЯ СТРУКТУРА</span><span class="case-tag">Идея</span></div>
-              <h3 data-case-after-title>Сначала результат. Затем — как вы его обеспечиваете.</h3>
-              <p data-case-after-text>На первом экране — формат работ и ясный следующий шаг. Ниже — этапы, примеры и ответы на частые вопросы.</p>
-              <div class="case-example case-example--after"><span class="example-eyebrow" data-case-example-eyebrow>РЕМОНТ КВАРТИР</span><span class="example-heading" data-case-example-heading>Пространство<br>для вашей жизни.</span><span class="example-action"><span data-case-example-action>Обсудить смету</span><b>↗</b></span></div>
+              <div class="case-card__top"><span class="case-dot"></span><span class="case-label">После / структура от Itera</span><span class="case-tag" data-after-tag>Понятный оффер</span></div>
+              <h3 data-after-title>Сначала результат. Затем — как вы его обеспечиваете.</h3>
+              <p data-after-text>На первом экране — формат работ и ясный следующий шаг. Ниже — этапы, примеры и ответы на частые вопросы.</p>
+              <div class="case-sample case-sample--after">
+                <span class="sample-eyebrow" data-after-eyebrow>Ремонт квартир</span>
+                <span class="sample-heading" data-after-heading>Пространство<br>для вашей жизни.</span>
+                <span class="sample-chips" data-after-chips><i>смета за 1 день</i><i>гарантия 3 года</i></span>
+                <span class="sample-action"><span data-after-cta>Обсудить смету</span><b>↗</b></span>
+              </div>
             </article>
           </div>
-          <div class="case-bottom-note"><span class="case-note-mark">✳</span><p><b>Портфолио Itera пока пустое — ждём именно ваш проект.</b><br>Первые реальные работы и результаты появятся здесь только с разрешения клиентов. Сейчас это примеры подхода, а не отчёт о выполненных проектах.</p><a href="#brief">Стать первым кейсом <span aria-hidden="true">↗</span></a></div>
+
+          <div class="case-banner">
+            <div class="case-banner__copy">
+              <span class="case-banner__kicker">FREE · 24 ЧАСА</span>
+              <h3>Хотите увидеть, как будет выглядеть первый экран для вашего бизнеса?</h3>
+              <p>Сделаем бесплатный мини-разбор вашего текущего сайта или соберём прототип главного экрана за 24 часа.</p>
+            </div>
+            <a class="btn btn--lime" href="#brief" data-service-task="Аудит и поиск точек потери заявок" data-focus="site" data-magnetic>
+              <span class="btn__text">Получить разбор сайта</span>
+              <span class="btn__icon" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <section class="brief-section" id="brief" aria-labelledby="brief-title">
-        <div class="container brief-container">
-          <div class="brief-heading">
-            <p class="section-kicker section-kicker--dark"><span>05</span> / НАЧНЁМ С ВАШЕЙ ЗАДАЧИ</p>
-            <h2 id="brief-title">Соберём сайт,<br><span>который работает.</span></h2>
-            <p>Ответьте на пару вопросов — подскажем формат, с которого разумнее начать. Или сразу оставьте контакт: обсудим проект без обязательств.</p>
-            <div class="brief-contact"><span class="brief-contact-icon" aria-hidden="true">↗</span><span><small>Можно написать напрямую</small><a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a></span></div>
-          </div>
+      <!-- 05 BRIEF -->
+      <section class="brief" id="brief" aria-labelledby="brief-title">
+        <div class="container brief__container">
+          <div class="brief__head">
+            <p class="kicker kicker--dark"><span>05</span> / Начнём с вашей задачи</p>
+            <h2 id="brief-title">Соберём сайт,<br><span class="italic">который работает.</span></h2>
+            <p class="brief__lede">Ответьте на пару вопросов — подскажем формат, с которого разумнее начать. Или сразу оставьте контакт: обсудим проект без обязательств.</p>
 
-          <div class="brief-tools">
-            <div class="quiz-card" aria-labelledby="quiz-title">
-              <div class="quiz-card-heading"><div><span class="quiz-step-label">БЫСТРЫЙ ПОДБОР · 30 СЕКУНД</span><h3 id="quiz-title">Что нужно вашему сайту?</h3></div><span class="quiz-counter" id="quiz-counter">01 — 02</span></div>
-              <fieldset class="quiz-group" data-quiz-group="goal">
-                <legend><span>01</span> Какая задача сейчас главная?</legend>
-                <button class="quiz-option" type="button" data-value="new" aria-pressed="false"><span>Нужен сайт с нуля</span><i aria-hidden="true">↗</i></button>
-                <button class="quiz-option" type="button" data-value="refresh" aria-pressed="false"><span>Пора обновить текущий</span><i aria-hidden="true">↗</i></button>
-                <button class="quiz-option" type="button" data-value="leads" aria-pressed="false"><span>Заявок мало — хочу понять почему</span><i aria-hidden="true">↗</i></button>
-              </fieldset>
-              <fieldset class="quiz-group" data-quiz-group="site">
-                <legend><span>02</span> Что уже есть?</legend>
-                <button class="quiz-option" type="button" data-value="none" aria-pressed="false"><span>Пока ничего</span><i aria-hidden="true">↗</i></button>
-                <button class="quiz-option" type="button" data-value="builder" aria-pressed="false"><span>Сайт на конструкторе</span><i aria-hidden="true">↗</i></button>
-                <button class="quiz-option" type="button" data-value="website" aria-pressed="false"><span>Сайт есть, но устарел</span><i aria-hidden="true">↗</i></button>
-              </fieldset>
-              <button class="button button--lime quiz-submit" id="quiz-submit" type="button" disabled>Подобрать формат <span aria-hidden="true">↗</span></button>
-              <div class="quiz-result" id="quiz-result" aria-live="polite" aria-atomic="true">
-                <span class="quiz-result-icon" aria-hidden="true">✳</span>
-                <div><b>Подберём без гаданий</b><p>Выберите по одному варианту в каждом блоке — и получите ориентир для старта.</p></div>
+            <div class="calc" id="calc">
+              <div class="calc__top">
+                <span class="calc__kicker">Калькулятор упущенной выручки</span>
+                <span class="calc__badge">≈ 30 сек</span>
               </div>
-              <button class="quiz-carry" id="quiz-carry" type="button" hidden>Перенести ответ в заявку <span aria-hidden="true">↓</span></button>
+              <div class="calc__field">
+                <div class="calc__row"><label for="calc-visitors">Посетителей на сайте в месяц</label><output id="calc-visitors-out" for="calc-visitors">1 000</output></div>
+                <input class="range" type="range" id="calc-visitors" min="100" max="10000" step="100" value="1000">
+                <div class="calc__scale"><span>100</span><span>10 000</span></div>
+              </div>
+              <div class="calc__field">
+                <div class="calc__row"><label for="calc-check">Ваш средний чек</label><output id="calc-check-out" for="calc-check">5 000 ₽</output></div>
+                <input class="range" type="range" id="calc-check" min="1000" max="100000" step="1000" value="5000">
+                <div class="calc__scale"><span>1 000 ₽</span><span>100 000 ₽</span></div>
+              </div>
+              <div class="calc__out" aria-live="polite">
+                <span class="calc__out-label">Ориентировочно теряете</span>
+                <strong id="calc-money">85 000 ₽</strong>
+                <span class="calc__out-sub">в месяц · <b id="calc-leads">17</b> заявок</span>
+              </div>
+              <p class="calc__note">* Сравниваем конверсию 0,8 % у типичного устаревшего сайта и 2,5 % у продуманного лендинга. Расчёт ориентировочный: ваши цифры могут отличаться.</p>
+              <button class="calc__pin" type="button" id="calc-pin">Зафиксировать расчёт в заявке <span aria-hidden="true">↗</span></button>
             </div>
 
-            <div class="contact-card" id="contact-card">
-              <div class="contact-card-heading"><span class="contact-kicker">ОБСУДИТЬ ПРОЕКТ</span><span class="contact-asterisk" aria-hidden="true">✳</span></div>
+            <div class="brief__contacts">
+              <a class="brief__mail" href="mailto:hello@itera-digital.ru"><small>Можно написать напрямую</small><span>hello@itera-digital.ru</span></a>
+              <div class="brief__tg">
+                <a href="https://t.me/iteradigital" target="_blank" rel="noopener noreferrer">Telegram · @iteradigital <span aria-hidden="true">↗</span></a>
+                <button type="button" id="copy-tg" aria-label="Скопировать имя в Telegram">Копировать</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief__tools">
+            <div class="quiz" aria-labelledby="quiz-title">
+              <div class="quiz__head">
+                <div>
+                  <span class="quiz__step">Быстрый подбор · 30 секунд</span>
+                  <h3 id="quiz-title">Что нужно вашему сайту?</h3>
+                </div>
+                <span class="quiz__counter" id="quiz-counter">01 — 02</span>
+              </div>
+
+              <fieldset class="quiz__group" data-quiz-group="goal">
+                <legend><span>01</span> Какая задача сейчас главная?</legend>
+                <button class="quiz__option" type="button" data-value="new" aria-pressed="false"><span>Нужен сайт с нуля</span><i aria-hidden="true">↗</i></button>
+                <button class="quiz__option" type="button" data-value="refresh" aria-pressed="false"><span>Пора обновить текущий</span><i aria-hidden="true">↗</i></button>
+                <button class="quiz__option" type="button" data-value="leads" aria-pressed="false"><span>Заявок мало — хочу понять почему</span><i aria-hidden="true">↗</i></button>
+              </fieldset>
+
+              <fieldset class="quiz__group" data-quiz-group="site">
+                <legend><span>02</span> Что уже есть?</legend>
+                <button class="quiz__option" type="button" data-value="none" aria-pressed="false"><span>Пока ничего</span><i aria-hidden="true">↗</i></button>
+                <button class="quiz__option" type="button" data-value="builder" aria-pressed="false"><span>Сайт на конструкторе</span><i aria-hidden="true">↗</i></button>
+                <button class="quiz__option" type="button" data-value="website" aria-pressed="false"><span>Сайт есть, но устарел</span><i aria-hidden="true">↗</i></button>
+              </fieldset>
+
+              <div class="quiz__reco" id="quiz-reco" aria-live="polite">
+                <div class="quiz__reco-inner">
+                  <span class="quiz__reco-icon" aria-hidden="true">✳</span>
+                  <div class="quiz__reco-body">
+                    <span class="quiz__reco-label" id="reco-label">Подберём без гаданий</span>
+                    <strong id="reco-title">Выберите по одному варианту</strong>
+                    <p id="reco-text">И получите ориентир: с какого формата начать и сколько это займёт.</p>
+                  </div>
+                </div>
+                <button class="quiz__carry" id="quiz-carry" type="button" hidden>Перенести в заявку <span aria-hidden="true">↓</span></button>
+              </div>
+            </div>
+
+            <div class="lead-card" id="lead-card">
+              <div class="lead-card__head">
+                <span class="lead-card__kicker">Обсудить проект</span>
+                <span class="lead-card__mark" aria-hidden="true">✳</span>
+              </div>
               <h3>Расскажите,<br>что хотите изменить.</h3>
-              <p class="contact-intro">Оставьте контакт — подготовим понятный следующий шаг.</p>
-              <form class="lead-form" id="lead-form" action="mailto:hello@itera-digital.ru" method="post" enctype="text/plain">
+              <p class="lead-card__intro">Оставьте контакт — ответим в течение 15 минут в рабочее время.</p>
+
+              <form class="lead-form" id="lead-form" data-endpoint="/api/lead" novalidate>
                 <div class="field-row">
-                  <div class="form-field">
+                  <div class="field">
                     <label for="name">Как к вам обращаться <span>*</span></label>
-                    <input id="name" name="Имя" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Ваше имя" required>
+                    <input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Ваше имя" required>
                   </div>
-                  <div class="form-field">
+                  <div class="field">
                     <label for="contact">Телефон или Telegram <span>*</span></label>
-                    <input id="contact" name="Контакт" type="text" autocomplete="off" maxlength="100" placeholder="+7… или @username" aria-describedby="contact-hint" required>
-                    <span class="field-hint" id="contact-hint">Телефон с кодом страны или имя в Telegram</span>
+                    <input id="contact" name="contact" type="text" autocomplete="off" maxlength="100" placeholder="+7… или @username" aria-describedby="contact-hint" required>
+                    <span class="field__hint" id="contact-hint">Телефон с кодом страны или имя в Telegram</span>
                   </div>
                 </div>
-                <div class="form-field">
+
+                <div class="field field--site">
                   <label for="site-niche">Сайт или ваша ниша <span>*</span></label>
-                  <input id="site-niche" name="Сайт или ниша" type="text" maxlength="180" placeholder="Ссылка на сайт или, например, ремонт квартир" required>
+                  <div class="site-input">
+                    <input id="site-niche" name="site" type="text" maxlength="180" placeholder="Ссылка на сайт или, например, ремонт квартир" required>
+                    <button class="scan-btn" id="scan-btn" type="button" disabled>Проверить URL</button>
+                  </div>
                 </div>
-                <div class="form-field">
+
+                <div class="scan" id="scan" hidden>
+                  <div class="scan__head">
+                    <span class="scan__kicker">Экспресс-проверка</span>
+                    <span class="scan__status" id="scan-status" aria-live="polite">Проверяем адрес…</span>
+                  </div>
+                  <div class="scan__bar"><i id="scan-bar"></i></div>
+                  <div class="scan__result" id="scan-result" hidden>
+                    <ul class="scan__list" id="scan-list"></ul>
+                    <div class="scan__foot">
+                      <span>Предварительная оценка базовых сигналов. Полный отчёт — в аудите.</span>
+                      <button type="button" id="scan-attach">Прикрепить к заявке <span aria-hidden="true">↗</span></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
                   <label for="task">Что нужно сделать <span>*</span></label>
-                  <select id="task" name="Задача" required>
+                  <select id="task" name="task" required>
                     <option value="" selected disabled>Выберите задачу</option>
                     <option value="Сайт или лендинг с нуля">Сайт или лендинг с нуля</option>
                     <option value="Обновить существующий сайт">Обновить существующий сайт</option>
@@ -403,47 +683,94 @@
                     <option value="Пока хочу посоветоваться">Пока хочу посоветоваться</option>
                   </select>
                 </div>
-                <label class="consent-row"><input id="consent" name="Согласие на обработку данных" type="checkbox" required><span>Согласен(а) на обработку данных для ответа на обращение. <a href="privacy.html">Политика конфиденциальности</a></span></label>
-                <button class="button button--dark form-submit" type="submit">Подготовить заявку <span aria-hidden="true">↗</span></button>
-                <p class="form-note">Ничего не отправляется без вашего действия — письмо можно проверить перед отправкой.</p>
-              </form>
-              <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
-                <span class="success-symbol" aria-hidden="true">✓</span>
-                <span class="contact-kicker">ЗАЯВКА СОБРАНА</span>
-                <h3>Остался один шаг.</h3>
-                <p>Письмо подготовлено. Проверьте детали и нажмите «Отправить» в почтовом приложении — или скопируйте текст и напишите нам удобным способом.</p>
-                <a class="button button--dark" id="send-email" href="mailto:hello@itera-digital.ru">Открыть письмо <span aria-hidden="true">↗</span></a>
-                <div class="success-actions">
-                  <button class="copy-request" id="copy-request" type="button">Скопировать текст заявки</button>
-                  <button class="edit-request" id="edit-request" type="button">Изменить данные</button>
+
+                <div class="context-note" id="context-note" hidden>
+                  <span class="context-note__label">Добавлено в заявку</span>
+                  <ul id="context-list"></ul>
                 </div>
-                <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+
+                <label class="consent">
+                  <input id="consent" type="checkbox" name="consent" required>
+                  <span>Согласен(а) на обработку данных для ответа на обращение. <a href="privacy.html">Политика конфиденциальности</a></span>
+                </label>
+
+                <button class="btn btn--ink btn--block" id="form-submit" type="submit">
+                  <span class="btn__text">Отправить заявку</span>
+                  <span class="btn__icon" aria-hidden="true">↗</span>
+                  <span class="btn__spinner" aria-hidden="true"></span>
+                </button>
+                <button class="btn btn--outline btn--block" id="tg-send" type="button">
+                  <span class="btn__text">Обсудить сразу в Telegram</span>
+                  <span class="btn__icon" aria-hidden="true">↗</span>
+                </button>
+              </form>
+
+              <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+                <span class="success-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+                <span class="lead-card__kicker">Готово</span>
+                <h3 id="success-title">Заявка передана.</h3>
+                <p id="success-text">Ответим в Telegram или по телефону в течение 15 минут в рабочее время.</p>
+                <ul class="success-summary" id="success-summary"></ul>
+                <button class="btn btn--ink btn--block" id="success-tg" type="button">Продублировать в Telegram <span class="btn__icon" aria-hidden="true">↗</span></button>
+                <div class="success-actions">
+                  <button type="button" id="success-edit">Изменить данные</button>
+                  <button type="button" id="success-copy">Скопировать заявку</button>
+                </div>
               </div>
             </div>
           </div>
-          <p class="brief-smallprint">Формат и объём работ зависят от задачи. Стоимость и сроки фиксируем после короткого обсуждения, до начала работ.</p>
+
+          <p class="brief__smallprint">Формат и объём работ зависят от задачи. Стоимость и сроки фиксируем после короткого обсуждения, до начала работ.</p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-main">
-          <div class="footer-brand-block">
+        <div class="footer-grid">
+          <div class="footer-brand">
             <a class="brand brand--footer" href="#top" aria-label="Itera — наверх">
-              <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.8 21.9 14.1 33.2 18l-11.3 3.9L18 33.2l-3.9-11.3L2.8 18l11.3-3.9L18 2.8Z" fill="currentColor"/><circle cx="18" cy="18" r="3.15" fill="#111311"/></svg>
-              <span class="brand-name">itera<span class="brand-period">.</span></span>
-              <span class="brand-caption">digital studio</span>
+              <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.8 21.9 14.1 33.2 18l-11.3 3.9L18 33.2l-3.9-11.3L2.8 18l11.3-3.9L18 2.8Z" fill="currentColor"/><circle cx="18" cy="18" r="3.15" fill="#0D0E0D"/></svg>
+              <span class="brand__name">itera<span class="brand__dot">.</span></span>
+              <span class="brand__caption">digital studio</span>
             </a>
             <p>Сайты для бизнеса,<br>которому важен результат.</p>
           </div>
-          <div class="footer-column"><span>НАВИГАЦИЯ</span><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#cases">Примеры</a><a href="#brief">Заявка</a></div>
-          <div class="footer-column"><span>СВЯЗЬ</span><a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a><a href="https://itera-digital.ru">itera-digital.ru <span aria-hidden="true">↗</span></a></div>
-          <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+          <nav class="footer-col" aria-label="Навигация в подвале">
+            <span>Навигация</span>
+            <a href="#diagnostics">Диагностика</a>
+            <a href="#services">Услуги</a>
+            <a href="#process">Процесс</a>
+            <a href="#examples">Разборы</a>
+            <a href="#brief">Заявка</a>
+          </nav>
+          <div class="footer-col">
+            <span>Связь</span>
+            <a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a>
+            <a href="https://t.me/iteradigital" target="_blank" rel="noopener noreferrer">Telegram @iteradigital <span aria-hidden="true">↗</span></a>
+            <a href="https://itera-digital.ru">itera-digital.ru <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="to-top" href="#top" aria-label="Вернуться наверх" data-magnetic><span aria-hidden="true">↑</span></a>
         </div>
-        <div class="footer-bottom"><span>© <span data-year>2026</span> Itera Digital Studio</span><a href="privacy.html">Политика конфиденциальности</a><span>Сделано с вниманием к деталям <i>✳</i></span></div>
+
+        <div class="footer-status">
+          <span class="footer-status__dot" aria-hidden="true"></span>
+          <span>Открыты к новым проектам</span>
+          <i aria-hidden="true">•</i>
+          <span>Воронеж / работаем по всей РФ</span>
+          <span class="footer-status__line" aria-hidden="true"></span>
+          <span class="footer-status__time" data-clock>—</span>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Itera Digital Studio</span>
+          <a href="privacy.html">Политика конфиденциальности</a>
+          <span>Сделано с вниманием к деталям <i aria-hidden="true">✳</i></span>
+        </div>
       </div>
     </footer>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
