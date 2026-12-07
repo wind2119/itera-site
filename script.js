@@ -355,7 +355,6 @@
     const diag = doc.querySelector('#xray-diag');
     const diagTitle = doc.querySelector('#xray-diag-title');
     const diagText = doc.querySelector('#xray-diag-text');
-    const modeButtons = Array.from(xray.parentElement.querySelectorAll('.seg__btn'));
     const screenButtons = Array.from(xray.querySelectorAll('.xray__switch button'));
     const legendButtons = Array.from(xray.querySelectorAll('.xray-legend button'));
 
@@ -380,7 +379,7 @@
       }
     ];
 
-    let mode = 'xray';
+    let mode = 'before';
     const spots = [];
     let activeNote = -1;
 
@@ -463,24 +462,19 @@
       });
     };
 
-    /* ---- mode: before / after / xray ---- */
+    /* ---- mode: before / after ---- */
     const setMode = (next) => {
       mode = next;
       xray.dataset.mode = next;
-      modeButtons.forEach((btn) => {
-        const active = btn.dataset.mode === next;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
       screenButtons.forEach((btn) => {
-        const active = btn.dataset.screen === (next === 'xray' ? 'before' : next);
+        const active = btn.dataset.screen === next;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
       if (next !== 'before') {
         activeNote = -1;
-        if (diagTitle) diagTitle.textContent = '4 ошибки, каждая стоит заявок';
-        if (diagText) diagText.textContent = 'Переключите экран обратно на «До», чтобы снова разобрать ошибки.';
+        if (diagTitle) diagTitle.textContent = 'Так ту же задачу решает Itera';
+        if (diagText) diagText.textContent = 'Понятный оффер, цена и кнопка записи на первом экране — клиенту не нужно искать, как с вами связаться.';
         diag?.classList.remove('is-active');
         legendButtons.forEach((button) => {
           button.classList.remove('is-active');
@@ -488,7 +482,7 @@
         });
       } else if (!diag?.classList.contains('is-active')) {
         if (diagTitle) diagTitle.textContent = '4 ошибки, каждая стоит заявок';
-        if (diagText) diagText.textContent = 'Наведите на подсвеченные участки плохого сайта — покажем, что теряет клиент.';
+        if (diagText) diagText.textContent = 'Нажмите на подсвеченный участок плохого сайта или на плашку ниже — покажем, что теряет клиент.';
       }
       syncSpots();
     };
@@ -499,7 +493,6 @@
         showNote(Number(button.dataset.note));
       });
     });
-    modeButtons.forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
     screenButtons.forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.screen)));
 
     const demoButton = doc.querySelector('#hero-demo');
@@ -515,7 +508,7 @@
 
     buildSpots();
     fitStage();
-    setMode('xray');
+    setMode('before');
 
     if ('ResizeObserver' in window && frame) {
       let spotTimer = 0;
