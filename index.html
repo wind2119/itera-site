@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -6,14 +6,50 @@
   <meta name="theme-color" content="#111311">
   <meta name="description" content="Itera помогает локальному бизнесу получать больше заявок: аудит сайта, лендинги и сайты под ключ, SEO-основа и подключение форм.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itera Digital Studio">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Itera — сайты, которые приводят к заявке">
   <meta property="og:description" content="Продуманные сайты для локального бизнеса: понятный оффер, быстрый мобильный опыт и короткий путь к обращению.">
   <meta property="og:url" content="https://itera-digital.ru/">
+  <meta property="og:image" content="https://itera-digital.ru/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Itera — сайты, которые приводят к заявке">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Itera — сайты, которые приводят к заявке">
+  <meta name="twitter:description" content="Продуманные сайты для локального бизнеса: понятный оффер, быстрый мобильный опыт и короткий путь к обращению.">
+  <meta name="twitter:image" content="https://itera-digital.ru/og-image.png">
   <link rel="canonical" href="https://itera-digital.ru/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
   <title>Itera — сайты, которые приводят к заявке</title>
-  <script src="/script.js" defer></script>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://itera-digital.ru/#organization",
+        "name": "Itera Digital Studio",
+        "url": "https://itera-digital.ru/",
+        "email": "hello@itera-digital.ru",
+        "description": "Веб-студия для локального бизнеса: аудиты, сайты под ключ, SEO-основа и подключение форм.",
+        "areaServed": "RU",
+        "logo": "https://itera-digital.ru/favicon.svg"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://itera-digital.ru/#website",
+        "url": "https://itera-digital.ru/",
+        "name": "Itera — сайты, которые приводят к заявке",
+        "inLanguage": "ru-RU",
+        "publisher": { "@id": "https://itera-digital.ru/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -57,8 +93,8 @@
               <span class="hero-footnote__mark" aria-hidden="true">↳</span>
               <span>Без шаблонных обещаний. Сначала находим, что мешает клиенту выбрать вас.</span>
             </div>
-            <div class="hero-tags" aria-label="Что делаем">
-              <span>Стратегия</span><i></i><span>Дизайн</span><i></i><span>Разработка</span><i></i><span>Запуск</span>
+            <div class="hero-tags">
+              <span>Стратегия</span><i aria-hidden="true"></i><span>Дизайн</span><i aria-hidden="true"></i><span>Разработка</span><i aria-hidden="true"></i><span>Запуск</span>
             </div>
           </div>
 
@@ -89,7 +125,7 @@
                 <div class="mock-layout">
                   <div class="mock-copy">
                     <span class="mock-overline"><b></b> МЕБЕЛЬ ПО ВАШИМ РАЗМЕРАМ</span>
-                    <h2>Место,<br>созданное<br><em>под вас.</em></h2>
+                    <span class="mock-heading">Место,<br>созданное<br><em>под вас.</em></span>
                     <p>От первого замера до установки — один понятный процесс.</p>
                     <span class="mock-button">Обсудить проект <b>↗</b></span>
                     <span class="mock-promise">Замер · проект · установка</span>
@@ -367,7 +403,7 @@
                     <option value="Пока хочу посоветоваться">Пока хочу посоветоваться</option>
                   </select>
                 </div>
-                <label class="consent-row" for="consent"><input id="consent" name="Согласие на обработку данных" type="checkbox" required><span>Согласен(а) на обработку данных для ответа на обращение. <a href="/privacy.html">Политика конфиденциальности</a></span></label>
+                <label class="consent-row"><input id="consent" name="Согласие на обработку данных" type="checkbox" required><span>Согласен(а) на обработку данных для ответа на обращение. <a href="privacy.html">Политика конфиденциальности</a></span></label>
                 <button class="button button--dark form-submit" type="submit">Подготовить заявку <span aria-hidden="true">↗</span></button>
                 <p class="form-note">Ничего не отправляется без вашего действия — письмо можно проверить перед отправкой.</p>
               </form>
@@ -377,7 +413,10 @@
                 <h3>Остался один шаг.</h3>
                 <p>Письмо подготовлено. Проверьте детали и нажмите «Отправить» в почтовом приложении — или скопируйте текст и напишите нам удобным способом.</p>
                 <a class="button button--dark" id="send-email" href="mailto:hello@itera-digital.ru">Открыть письмо <span aria-hidden="true">↗</span></a>
-                <button class="copy-request" id="copy-request" type="button">Скопировать текст заявки</button>
+                <div class="success-actions">
+                  <button class="copy-request" id="copy-request" type="button">Скопировать текст заявки</button>
+                  <button class="edit-request" id="edit-request" type="button">Изменить данные</button>
+                </div>
                 <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
               </div>
             </div>
@@ -402,7 +441,7 @@
           <div class="footer-column"><span>СВЯЗЬ</span><a href="mailto:hello@itera-digital.ru">hello@itera-digital.ru</a><a href="https://itera-digital.ru">itera-digital.ru <span aria-hidden="true">↗</span></a></div>
           <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
         </div>
-        <div class="footer-bottom"><span>© <span data-year>2026</span> Itera Digital Studio</span><a href="/privacy.html">Политика конфиденциальности</a><span>Сделано с вниманием к деталям <i>✳</i></span></div>
+        <div class="footer-bottom"><span>© <span data-year>2026</span> Itera Digital Studio</span><a href="privacy.html">Политика конфиденциальности</a><span>Сделано с вниманием к деталям <i>✳</i></span></div>
       </div>
     </footer>
   </div>
